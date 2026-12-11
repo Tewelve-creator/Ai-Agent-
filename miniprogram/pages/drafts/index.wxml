@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="card tip">
+    <view class="section-title">邮件草稿</view>
+    <view class="muted">只读查看 · 含「工作流待审核」稿可去待审办理</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted center">加载中…</view>
+  <view wx:elif="{{items.length===0}}" class="empty">暂无草稿</view>
+
+  <block wx:else>
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      class="card item"
+      data-id="{{item.id}}"
+      bindtap="onOpen"
+    >
+      <view class="row">
+        <text wx:if="{{item.isReview}}" class="pill">待审稿</text>
+        <text class="muted">#{{item.id}}</text>
+      </view>
+      <view class="title">{{item.subject || '（无主题）'}}</view>
+      <view class="muted truncate">{{item.snippet || ''}}</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,75 @@
+/**app.wxss**/
+page {
+  --ink: #1a1523;
+  --muted: #6b6175;
+  --brand: #7a3e1d;
+  --brand-deep: #5c2e14;
+  --line: rgba(26, 21, 35, 0.1);
+  --bg: #f5f0ea;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 24rpx;
+  box-shadow: 0 2rpx 0 rgba(26, 21, 35, 0.04);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #7a3e1d, #5c2e14);
+  color: #fff;
+  border-radius: 16rpx;
+  font-weight: 700;
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16rpx;
+}
+
+/* view 模拟按钮：避开原生 button 偶发点按无响应 */
+.tap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  padding: 18rpx 24rpx;
+  box-sizing: border-box;
+  text-align: center;
+  line-height: 1.4;
+  font-size: 30rpx;
+}
+.tap-btn.mini {
+  min-height: 64rpx;
+  padding: 10rpx 28rpx;
+  font-size: 26rpx;
+  display: inline-flex;
+}
+.tap-btn-hover {
+  opacity: 0.82;
+}
+
+button {
+  margin: 0;
+}
+button::after {
+  border: none;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  margin-bottom: 12rpx;
+}

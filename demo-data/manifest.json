@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-08-26T11:15:04.579350+00:00",
+  "modules": [
+    "workflow",
+    "multi-agent"
+  ],
+  "files": {
+    "emails": [
+      "01-询价-标准版30席.eml",
+      "02-UAT上线准入确认.eml",
+      "03-通用客户咨询.eml",
+      "04-产品报价FAQ咨询.eml"
+    ],
+    "rag_pricing": [
+      "交付与服务条款.txt",
+      "报价邮件回复话术.txt",
+      "标准版席位年费报价.txt"
+    ],
+    "rag_policy": [
+      "V1.2_UAT测试清单.txt",
+      "上线准入标准.txt",
+      "对外回复合规要求.txt"
+    ],
+    "rag_default": [
+      "产品FAQ-通用.txt"
+    ],
+    "excel": [
+      "区域销售签约统计_2026Q3.xlsx",
+      "销售库存_202608_询价演示.xlsx"
+    ]
+  }
+}

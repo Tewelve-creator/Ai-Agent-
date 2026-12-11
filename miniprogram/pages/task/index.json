@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "任务",
+  "navigationBarBackgroundColor": "#f7f2ec",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#ebe5de"
+}

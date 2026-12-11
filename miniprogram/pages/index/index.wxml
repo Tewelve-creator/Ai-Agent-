@@ -1,0 +1,96 @@
+<view class="page {{isBoss ? 'mode-boss' : 'mode-staff'}}">
+  <view class="hero">
+    <view class="hero-top">
+      <view>
+        <view class="eyebrow">{{isBoss ? '管理视角' : '经办视角'}}</view>
+        <view class="title">{{heroTitle}}</view>
+        <view class="hero-sub">{{userLabel}} · {{heroSub}}</view>
+      </view>
+      <navigator url="/pages/mine/index" open-type="switchTab" class="role-chip">我的</navigator>
+    </view>
+    <view class="hero-actions">
+      <view class="ghost-btn" bindtap="onRefresh">刷新</view>
+      <view class="ghost-btn" bindtap="goTask">{{isBoss ? '任务中心' : '全部待办'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{meetingInvites.length>0}}" class="panel meet-panel">
+    <view class="panel-head">
+      <view class="panel-title">会议邀请</view>
+      <view class="panel-desc">待确认</view>
+    </view>
+    <view
+      wx:for="{{meetingInvites}}"
+      wx:key="id"
+      class="meet-card"
+      data-id="{{item.id}}"
+      data-code="{{item.meeting_code}}"
+      bindtap="onOpenMeetingInvite"
+    >
+      <view class="meet-title">{{item.title || '视频会议'}}</view>
+      <view class="meet-code">会议号 {{item.meeting_code}}</view>
+      <view class="meet-from">来自 {{item.from_label || '上级'}} · {{item.text}}</view>
+      <view class="meet-actions">
+        <button size="mini" class="btn-ghost" data-code="{{item.meeting_code}}" catchtap="onCopyMeetCode">复制会议号</button>
+        <button size="mini" class="btn-primary" data-id="{{item.id}}" catchtap="onAckMeet">知道了</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="kpi">
+    <view
+      wx:for="{{kpis}}"
+      wx:key="key"
+      class="kpi-item {{item.tone}}"
+      data-key="{{item.key}}"
+      bindtap="onKpi"
+    >
+      <view class="kpi-num">{{item.value}}</view>
+      <view class="kpi-label">{{item.label}}</view>
+    </view>
+  </view>
+
+  <scroll-view class="shortcut-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="shortcut-row">
+      <view
+        wx:for="{{shortcuts}}"
+        wx:key="key"
+        class="shortcut-chip"
+        data-key="{{item.key}}"
+        bindtap="onShortcut"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{!hasAnyTodo}}" class="panel">
+    <view class="empty-box">
+      <view class="empty-title">{{emptyTitle}}</view>
+      <view class="muted">{{emptyHint}}</view>
+    </view>
+  </view>
+
+  <block wx:for="{{sections}}" wx:key="key" wx:for-item="sec">
+    <view class="panel section-panel">
+      <view class="panel-head">
+        <view class="panel-title">{{sec.title}}</view>
+        <view class="panel-desc">{{sec.desc}}</view>
+      </view>
+      <view
+        wx:for="{{sec.items}}"
+        wx:key="key"
+        class="todo-card {{item.overdue ? 'is-overdue' : ''}}"
+        data-kind="{{item.kind}}"
+        data-id="{{item.id}}"
+        bindtap="onTodo"
+      >
+        <view class="todo-card-top">
+          <text class="todo-tag {{item.kind}}">{{item.tag}}</text>
+          <text class="todo-meta {{item.overdue ? 'warn' : ''}}">{{item.meta}}</text>
+        </view>
+        <view class="todo-title">{{item.title}}</view>
+        <view class="todo-sub">{{item.sub}}</view>
+        <view class="todo-go-row">查看详情 ›</view>
+      </view>
+    </view>
+  </block>
+</view>

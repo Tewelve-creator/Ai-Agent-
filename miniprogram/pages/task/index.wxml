@@ -1,0 +1,192 @@
+<view class="im-page {{role==='boss'?'mode-boss':'mode-staff'}}">
+  <view class="im-top">
+    <view class="im-back" bindtap="onBackTap">{{activeTaskId?'‹ 任务':'任务'}}</view>
+    <view class="im-top-center">
+      <view class="im-title">{{activeTaskTitle || headerTitle}}</view>
+      <view class="im-sub">
+        <block wx:if="{{activeTaskId}}">事单会话 · 点左上角返回列表</block>
+        <block wx:else>当前：{{userLabel || '未登录'}}{{jobTitle ? ' · ' + jobTitle : ''}}</block>
+      </view>
+    </view>
+    <view class="im-top-right">
+      <view class="im-chip" bindtap="goMine">切号</view>
+      <view class="im-chip ghost" bindtap="onRefresh">{{loading?'…':'刷新'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{role==='staff' && !activeTaskId}}" class="im-box-bar">
+    <view
+      wx:for="{{staffTabs}}"
+      wx:key="key"
+      class="im-box {{box===item.key?'on':''}}"
+      data-box="{{item.key}}"
+      bindtap="onSwitchStaffBox"
+    >{{item.label}}</view>
+  </view>
+
+  <!-- 未选任务：任务列表 -->
+  <scroll-view wx:if="{{!activeTaskId}}" class="im-feed" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="im-sys">{{sysTip}}</view>
+
+    <view wx:if="{{loading && items.length===0}}" class="im-empty">加载中…</view>
+
+    <view wx:elif="{{items.length===0}}" class="im-empty">
+      <block wx:if="{{role==='staff'}}">
+        暂无待办。可由王主管交办一条后，再在经办账号办理。
+      </block>
+      <block wx:else>
+        暂无交办。在下方输入一句话发送；+ 可催办、改优先级、结案。
+      </block>
+    </view>
+
+    <block wx:else>
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        class="im-bubble {{item.bubbleClass}}"
+        data-id="{{item.id}}"
+        bindtap="onSelectTask"
+      >
+        <view class="im-bubble-meta">
+          <text class="im-pill {{item.status}}">{{item.statusLabel}}</text>
+          <text wx:if="{{item.kindLabel}}" class="im-announce">{{item.kindLabel}}</text>
+          <text wx:if="{{item.overdue}}" class="im-warn">超时</text>
+          <text wx:if="{{item.hint}}" class="im-hint">{{item.hint}}</text>
+        </view>
+        <view class="im-bubble-title">{{item.title}}</view>
+        <view class="im-bubble-sub">{{item.sub}}</view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 已选任务：本页聊天 -->
+  <scroll-view
+    wx:else
+    class="im-feed im-chat-feed"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    scroll-into-view="{{scrollInto}}"
+    scroll-with-animation
+  >
+    <view class="im-chat-thread">
+      <view wx:if="{{chatLoading}}" class="im-empty">加载会话…</view>
+      <view wx:elif="{{timeline.length===0}}" class="im-empty">暂无消息，在下方回复即可</view>
+      <block wx:else>
+        <view
+          wx:for="{{timeline}}"
+          wx:key="_key"
+          id="msg-{{item._key}}"
+          class="chat-row chat-row-{{item.align}}"
+        >
+          <view wx:if="{{item.align==='sys'}}" class="chat-sys">{{item.text}}</view>
+          <block wx:else>
+            <view class="chat-avatar" wx:if="{{item.align==='theirs'}}">{{item.avatarChar}}</view>
+            <view class="chat-col">
+              <view class="chat-name" wx:if="{{item.align==='theirs'}}">{{item.actor_label}}</view>
+              <view class="chat-bubble {{item.align}}">{{item.text}}</view>
+              <view class="chat-time" wx:if="{{item.at_label}}">{{item.at_label}}</view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view class="im-dock {{plusOpen?'is-open':''}} {{composerLift?'is-lift':''}}">
+    <view wx:if="{{plusOpen}}" class="im-plus-panel">
+      <block wx:if="{{role==='staff'}}">
+        <view wx:if="{{activeTaskTitle}}" class="im-reply-target">
+          <text class="im-reply-label">回复</text>
+          <text class="im-reply-title">{{activeTaskTitle}}</text>
+          <text class="im-reply-clear" bindtap="onClearActive">×</text>
+        </view>
+        <view class="im-script-tabs">
+          <view
+            wx:for="{{scriptTabs}}"
+            wx:key="key"
+            class="im-script-tab {{scriptTab===item.key?'on':''}}"
+            data-key="{{item.key}}"
+            bindtap="onSwitchScriptTab"
+          >{{item.label}}</view>
+        </view>
+        <view class="im-script-list">
+          <view
+            wx:for="{{scriptOptions}}"
+            wx:key="label"
+            class="im-script-chip"
+            data-text="{{item.text}}"
+            bindtap="onPickScript"
+          >{{item.label}}</view>
+        </view>
+        <view class="im-script-actions">
+          <view class="im-script-action" bindtap="onOpenToHandle">打开办理</view>
+          <view class="im-script-action primary" bindtap="onCompleteReport">完成汇报</view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="im-plus-grid">
+          <view
+            wx:for="{{panelActions}}"
+            wx:key="key"
+            class="im-plus-item"
+            data-key="{{item.key}}"
+            bindtap="onPanel"
+          >
+            <view class="im-plus-icon">
+              <image class="im-plus-img" src="{{item.icon}}" mode="aspectFit" />
+            </view>
+            <view class="im-plus-label">{{item.label}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="im-composer {{plusOpen && role==='staff'?'is-expand':''}}">
+      <view class="im-icon-btn" bindtap="onComposerIcon">
+        <image
+          class="im-mic-img"
+          src="{{role==='boss' ? '/assets/icons/mic.png' : '/assets/icons/compose.png'}}"
+          mode="aspectFit"
+        />
+      </view>
+      <textarea
+        wx:if="{{role==='staff' && plusOpen}}"
+        class="im-textarea"
+        placeholder="{{activeTaskTitle ? '输入回复，或点上方话术…' : '先点一条任务，再输入回复…'}}"
+        value="{{draft}}"
+        bindinput="onDraft"
+        maxlength="500"
+        auto-height
+        show-confirm-bar="{{false}}"
+        focus="{{inputFocus}}"
+        adjust-position="{{true}}"
+        confirm-type="send"
+        bindconfirm="onComposerConfirm"
+      />
+      <input
+        wx:else
+        class="im-input"
+        placeholder="{{role==='boss' ? '一句话交办给下属…' : (activeTaskTitle ? '输入回复…' : '先点一条任务…')}}"
+        value="{{draft}}"
+        bindinput="onDraft"
+        bindfocus="onFocusInput"
+        focus="{{role==='boss' ? false : inputFocus}}"
+        confirm-type="send"
+        bindconfirm="onComposerConfirm"
+      />
+      <button
+        wx:if="{{draft}}"
+        class="im-send"
+        size="mini"
+        loading="{{sending}}"
+        bindtap="onComposerConfirm"
+      >{{role==='boss'?'交办':'发送'}}</button>
+      <view
+        wx:else
+        class="im-plus-btn {{plusOpen?'on':''}}"
+        bindtap="togglePlus"
+      >+</view>
+    </view>
+  </view>
+</view>

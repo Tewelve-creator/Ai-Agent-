@@ -1,0 +1,9 @@
+{
+  "desc": "关于 AI Office 小程序",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

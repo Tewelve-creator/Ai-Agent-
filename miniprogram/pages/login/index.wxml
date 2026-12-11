@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="hero card">
+    <view class="brand">AI Office</view>
+    <view class="hero-title">手机号登录</view>
+    <view class="muted">须与 PC 端使用同一手机号，登录后才能进入小程序；打卡与考勤数据将同步到网页端。</view>
+  </view>
+
+  <view class="card">
+    <input
+      class="input"
+      type="number"
+      maxlength="11"
+      placeholder="11 位手机号"
+      value="{{phoneInput}}"
+      bindinput="onPhoneInput"
+    />
+    <view class="code-row">
+      <input
+        class="input code"
+        type="number"
+        maxlength="6"
+        placeholder="验证码"
+        value="{{codeInput}}"
+        bindinput="onCodeInput"
+        always-embed
+        hold-keyboard
+        confirm-type="done"
+      />
+      <!-- 禁止在属性里写 cooldown > 0：真机 WXML 会把 > 当成标签结束导致整页空白 -->
+      <button
+        class="btn-ghost code-btn"
+        loading="{{sending}}"
+        bindtap="onSendCode"
+        disabled="{{codeBtnDisabled}}"
+      >{{codeBtnText}}</button>
+    </view>
+    <view wx:if="{{demoTip}}" class="muted demo-tip">{{demoTip}}</view>
+    <button class="btn-primary mt" loading="{{logging}}" bindtap="onLogin">登录并进入</button>
+  </view>
+
+  <view class="card">
+    <view class="muted">API：{{apiBase}}</view>
+    <view class="muted">项目已关闭合法域名校验；请点「编译」后用「真机调试」（勿用预览）。手机与电脑须同一 WiFi。</view>
+  </view>
+</view>

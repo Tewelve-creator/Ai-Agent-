@@ -1,0 +1,7 @@
+.body {
+  white-space: pre-wrap;
+  line-height: 1.65;
+  font-size: 28rpx;
+}
+.mt { margin-top: 16rpx; }
+button { margin: 0; }

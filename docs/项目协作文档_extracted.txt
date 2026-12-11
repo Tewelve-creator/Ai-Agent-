@@ -1,0 +1,476 @@
+AI Agent
+智能自动化办公系统
+项目开发协作文档 V1.0
+开发模式
+5人模块负责人制 · 前后端分离
+核心架构
+React + FastAPI + LangChain/LangGraph
+数据底座
+PostgreSQL + pgvector + Redis + MinIO
+协作目标
+各模块独立可演示，最终形成多 Agent 办公闭环
+本文件作为全组统一开发基线，用于约束技术栈、模块边界、接口规范、Git协作、阶段验收与最终联调。
+1. 项目基本信息
+项目项
+统一要求
+项目名称
+AI Agent 智能自动化办公系统
+开发人数
+5人
+开发方式
+前后端分离 + 模块负责人制
+前端
+React + TypeScript + Vite
+UI
+Ant Design + Tailwind CSS
+状态管理
+Zustand + TanStack Query
+HTTP
+Axios
+图表
+ECharts
+工作流画布
+React Flow
+后端
+FastAPI + Python
+ORM
+SQLAlchemy
+主数据库
+PostgreSQL
+向量数据库
+PostgreSQL + pgvector
+缓存
+Redis
+文件存储
+MinIO
+AI框架
+LangChain
+Agent编排
+LangGraph
+数据处理
+Pandas + openpyxl
+PPT生成
+python-pptx
+AI流式输出
+SSE
+实时任务状态
+WebSocket
+本地基础服务
+Docker Compose
+开发IDE
+VS Code / PyCharm 均可
+2. 五人模块分工
+成员
+负责模块
+核心职责
+核心亮点
+梁孟帅
+首页 + AI办公助手 + PPT Agent
+统一AI入口、会话、文件理解、Tool Calling、PPT生成
+用户一句话识别任务并调用其他Agent；AI自动生成PPT
+张博洋
+邮件 Agent + 日程管理 + OA办公管理
+邮件处理、会议安排、审批业务
+邮件理解 → 任务提取 → 日程安排 → OA审批办公闭环
+周生栋
+AI知识库 RAG + 浏览器 Agent
+企业知识库、文档检索、联网搜索
+Hybrid Search、Rerank、引用溯源、GraphRAG、联网增强
+徐宏卓
+工作流管理 + 多 Agent 协同
+Workflow、任务拆解、Agent编排
+LangGraph、任务规划、Agent Router、状态流转、多Agent协作
+王瑞
+Excel Agent + 数据分析
+Excel处理、Python分析、图表与AI洞察
+自然语言分析Excel、异常检测、自动图表、AI分析报告
+3. 项目目录统一规范
+目录
+用途
+要求
+frontend/
+React前端
+各成员开发自己的页面模块
+backend/
+FastAPI后端
+各成员开发自己的 API / Service / Agent
+docs/
+项目文档、接口文档
+允许新增，公共接口变更必须同步
+infra/
+PostgreSQL等初始化配置
+非必要不要修改
+.env
+本地环境配置
+每个人自己维护，不提交
+.env.example
+环境变量模板
+新增配置时必须同步
+docker-compose.yml
+PostgreSQL、Redis、MinIO
+修改必须全组同步
+README.md
+项目启动说明
+公共维护
+3.1 前端目录
+frontend/src/├── pages/│   ├── Home/│   ├── Assistant/│   ├── Email/│   ├── Calendar/│   ├── OA/│   ├── RAG/│   ├── BrowserAgent/│   ├── Workflow/│   ├── MultiAgent/│   ├── Excel/│   ├── DataAnalysis/│   └── PPT/├── components/├── services/├── stores/├── hooks/├── types/└── utils/
+3.2 后端目录
+backend/app/├── api/v1/endpoints/├── agents/├── services/├── schemas/├── models/├── db/├── core/└── utils/
+4. 各成员代码边界
+成员
+前端主要目录
+后端主要模块
+梁孟帅
+Home / Assistant / PPT
+assistant.py / ppt.py / 对应 service、agent
+张博洋
+Email / Calendar / OA
+email.py / calendar.py / oa.py
+周生栋
+RAG / BrowserAgent
+rag.py / browser.py / RAG相关 service
+徐宏卓
+Workflow / MultiAgent
+workflow.py / agents.py / LangGraph编排
+王瑞
+Excel / DataAnalysis
+excel.py / data.py / 数据分析 service
+原则：可以调用其他成员模块，但禁止直接大量修改其他成员核心业务代码；跨模块能力统一通过接口或 Tool Contract 调用。
+5. API统一规范
+项目
+规范
+API根路径
+/api/v1
+AI办公助手
+/api/v1/assistant
+邮件
+/api/v1/email
+日程
+/api/v1/calendar
+OA
+/api/v1/oa
+RAG
+/api/v1/rag
+浏览器Agent
+/api/v1/browser
+工作流
+/api/v1/workflow
+多Agent
+/api/v1/agents
+Excel
+/api/v1/excel
+数据分析
+/api/v1/data
+PPT
+/api/v1/ppt
+普通接口
+REST API
+AI连续文本
+SSE
+Workflow/Agent实时状态
+WebSocket
+API文档
+FastAPI Swagger /docs
+5.1 普通接口统一返回
+{  "code": 0,  "message": "ok",  "data": {}}
+5.2 Agent统一返回
+{  "task_id": "task_001",  "agent": "excel_agent",  "status": "success",  "output": {},  "artifacts": [],  "next_action": null}
+6. Agent统一协议
+字段
+含义
+task_id
+当前任务唯一ID
+agent
+Agent名称
+task
+当前需要执行的任务
+input
+输入数据
+context
+上下文
+status
+queued / running / waiting / success / failed
+output
+执行结果
+artifacts
+Excel、PPT、PDF等产物
+next_action
+推荐下一步
+要求：所有专业Agent最终都必须能够被总控 Agent / Workflow 调用，禁止各模块自行定义完全不同的输入输出结构。
+7. 第一阶段：基础功能开发
+成员
+第一阶段必须完成
+验收标准
+梁孟帅
+首页、AI助手聊天、历史会话基础、文件上传、PPT基础生成
+能聊天、能上传文件、能生成基础PPT
+张博洋
+邮件列表/详情、日历、会议创建、OA申请和审批
+邮件能查看，日程能创建，OA能正常流转
+周生栋
+知识库创建、文档上传、解析、Chunk、Embedding、基础RAG
+上传PDF后可针对文档正常问答
+徐宏卓
+工作流画布、节点、连线、保存、多Agent基础结构
+工作流能够保存并按简单节点执行
+王瑞
+Excel上传、Sheet读取、数据预览、基础统计、图表
+上传Excel后能够读取、分析、生成图表
+阶段目标：每个人自己的模块可以独立运行和演示。
+8. 第二阶段：AI核心能力开发
+成员
+第二阶段重点
+梁孟帅
+多轮上下文、Tool Calling、任务识别、文件理解、PPT大纲生成、PPT自动生成
+张博洋
+邮件摘要、分类、任务提取、智能回复、日程冲突检测、AI时间推荐、AI审批建议
+周生栋
+Hybrid Search、BM25、向量检索、Rerank、引用溯源、多知识库、Browser Agent
+徐宏卓
+Planner、任务拆解、Agent Router、Shared State、条件分支、串并行、人工审核
+王瑞
+自然语言分析Excel、数据清洗、趋势分析、同比环比、异常检测、AI洞察
+阶段目标：从“普通管理系统”升级成真正具备理解、规划、检索、执行能力的AI Agent系统。
+9. 第三阶段：全系统联调
+场景
+涉及成员
+最终流程
+智能数据汇报
+梁孟帅 + 徐宏卓 + 王瑞
+AI助手 → 任务拆解 → Excel分析 → 数据洞察 → PPT生成
+智能会议办公
+张博洋 + 周生栋 + 徐宏卓
+邮件 → 信息提取 → 资料查询 → 冲突检测 → 创建日程
+智能OA审批
+张博洋 + 周生栋 + 徐宏卓
+OA申请 → RAG查询制度 → AI审批建议 → 人工审核 → 完成
+企业综合问答
+梁孟帅 + 周生栋
+AI助手 → 判断知识来源 → RAG/Browser → 带引用回答
+自动办公工作流
+全员
+用户目标 → Planner → 多Agent → Workflow → 人工节点 → 最终产物
+阶段原则：原则上不再大量新增功能，主要做接口联调、Bug修复、异常处理、性能与演示优化。
+10. 数据库统一要求
+项目
+要求
+数据库
+PostgreSQL
+开发阶段
+每个人本地一套
+表结构管理
+SQLAlchemy + Alembic
+向量
+pgvector
+数据库端口
+5432
+数据库名
+ai_agent
+用户名
+ai_agent
+密码
+开发环境统一使用项目配置
+禁止行为
+手工修改公共表结构但不提交Migration
+核心原则：每个人数据库中的“数据”可以不同，但所有人的“数据库结构”必须一致。
+11. Redis与MinIO使用规范
+服务
+主要用途
+Redis
+Agent状态、Workflow状态、缓存、临时任务、会话数据
+MinIO
+PDF、Word、Excel、PPT、图片、生成报告等文件
+PostgreSQL
+文件元数据、业务数据、任务记录
+pgvector
+RAG Embedding
+禁止把大文件直接存入 PostgreSQL。
+文件本体 → MinIO文件ID / 路径 / 名称 / 状态 → PostgreSQL
+12. AI开发统一原则
+原则
+要求
+LLM负责
+理解、规划、分类、抽取、总结、解释
+Python负责
+数学计算、Excel计算、统计分析、确定性业务逻辑
+LangChain负责
+Model、Prompt、Tool、Retriever、Structured Output
+LangGraph负责
+Workflow、State、Node、Router、Multi-Agent
+RAG回答
+必须尽量带来源
+AI输出
+核心业务尽量使用结构化输出
+高风险操作
+必须保留人工确认
+Agent调用
+必须定义明确输入输出
+禁止：直接把整个Excel扔给LLM做精确计算；让LLM凭空生成数据库结果；各成员自行定义完全不同的Agent格式。
+13. Git协作规范
+项目
+要求
+main
+稳定版本，禁止直接开发
+develop
+全组联调分支
+个人功能分支
+feature/成员-模块
+Bug分支
+fix/问题名称
+合并方式
+功能完成后合并到develop
+提交要求
+一次Commit只处理一个明确功能
+拉取要求
+开发前先同步最新代码
+冲突处理
+修改自己模块的人优先负责解决
+13.1 建议分支
+main└── develop    ├── feature/liang-assistant-ppt    ├── feature/zhang-email-calendar-oa    ├── feature/zhou-rag-browser    ├── feature/xu-workflow-agent    └── feature/wang-excel-data
+14. Commit统一格式
+类型
+示例
+新功能
+feat: 完成知识库文件上传
+Bug
+fix: 修复Excel解析异常
+UI
+style: 优化邮件列表布局
+重构
+refactor: 重构Agent路由逻辑
+文档
+docs: 更新RAG接口文档
+配置
+chore: 更新Docker配置
+禁止使用 update、修改一下、完成、111、测试 等无法识别具体改动的Commit信息。
+15. 前端开发规范
+项目
+统一要求
+UI组件
+Ant Design
+布局
+Tailwind CSS
+图表
+ECharts
+工作流
+React Flow
+HTTP
+Axios
+服务端数据
+TanStack Query
+本地状态
+Zustand
+页面
+放 pages
+公共组件
+放 components
+API调用
+放 services
+TS类型
+放 types
+禁止
+页面内部到处直接写Axios请求
+16. 后端开发规范
+层级
+职责
+Router / API
+参数接收、Response返回
+Schema
+Pydantic输入输出结构
+Service
+业务逻辑
+Agent
+AI / Tool / Agent逻辑
+Model
+SQLAlchemy数据库模型
+DB
+数据库访问
+Core
+配置、日志、安全等公共功能
+Router  ↓Service  ↓Agent / Database / Tool  ↓Result
+禁止把大量业务逻辑直接写进 Router。
+17. 跨成员接口原则
+情况
+正确做法
+OA需要查询制度
+调用RAG模块
+AI助手需要分析Excel
+调用Excel Agent
+数据分析后需要PPT
+调用PPT Agent
+多Agent需要邮件
+调用Email Agent
+工作流需要人工审核
+调用统一Human Review节点
+Agent需要共享结果
+通过TaskResult / State传递
+原则：自己负责自己的能力；别人通过统一接口调用；不重复开发相同能力。
+18. 每个功能完成标准（Definition of Done）
+检查项
+必须满足
+页面
+能正常访问，无明显布局错误
+API
+Swagger可以调用
+前后端
+已真实联调，不只是Mock
+异常
+有基本错误处理
+Loading
+长任务必须显示状态
+数据
+不硬编码核心业务结果
+Agent
+输入输出格式明确
+日志
+关键流程能够查看
+Git
+已提交到对应分支
+文档
+新增公共接口必须同步说明
+验收
+至少完成一次实际测试
+19. 每个人最终必须能独立讲清楚的内容
+成员
+答辩需要讲清楚
+梁孟帅
+AI办公助手如何识别任务、Tool Calling如何调用Agent、PPT如何生成
+张博洋
+邮件如何理解并形成任务，日程/OA如何形成完整办公闭环
+周生栋
+RAG完整链路、Embedding、向量检索、Rerank、Citation、Browser增强
+徐宏卓
+LangGraph State/Node/Edge、任务拆解、Agent Router、多Agent如何协同
+王瑞
+自然语言如何转换成数据分析任务、Python如何计算、AI如何解释结果
+20. 全组最终验收标准
+等级
+验收要求
+基础
+所有原型核心页面可访问
+后端
+FastAPI主要接口全部可调用
+数据
+PostgreSQL、Redis、MinIO真实使用
+AI
+不少于5个真实AI能力
+RAG
+文档上传 → 检索 → 带来源回答完整运行
+Excel
+Excel上传 → Python分析 → 图表 → AI洞察完整运行
+Workflow
+可视化流程能够真正执行
+Multi-Agent
+至少3个专业Agent能够在一个任务中协同
+PPT
+能真实生成 .pptx
+办公闭环
+至少实现邮件/日程/OA中的一个完整AI业务链
+综合场景
+至少实现1条涉及3名以上成员模块的端到端业务流程
+部署
+一套代码能够在统一环境正常启动
+21. 项目共同目标
+不是做11张能够点击的页面，而是完成一个真正能够执行企业办公任务的AI Agent平台。
+用户提出目标      ↓AI办公助手理解      ↓Planner任务拆解      ↓Agent Router      ↓RAG / Browser / Excel / Data / Email 等专业Agent      ↓Workflow状态管理      ↓人工审核关键操作      ↓生成PPT / 邮件 / 日程 / OA结果      ↓完整任务闭环
+—— V1.0 开发基线 ——

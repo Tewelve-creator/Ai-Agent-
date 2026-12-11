@@ -1,0 +1,11 @@
+/* 注册页复用登录页表单样式，额外补充说明与间距 */
+@import "../Login/login.css";
+
+.ao-register-note {
+  margin: -4px 0 12px;
+  font-size: 12px;
+  color: #0b7a9a;
+  background: rgba(11, 122, 154, 0.08);
+  border-radius: 8px;
+  padding: 6px 10px;
+}

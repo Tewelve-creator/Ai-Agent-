@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="card tip">
+    <view class="section-title">进程</view>
+    <view class="muted">查看流程走到哪一步 · 催办与进度</view>
+  </view>
+
+  <view class="filters">
+    <view
+      wx:for="{{filters}}"
+      wx:key="key"
+      class="chip {{status===item.key?'on':''}}"
+      data-key="{{item.key}}"
+      bindtap="onFilter"
+    >{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted center">加载中…</view>
+  <view wx:elif="{{items.length===0}}" class="empty">暂无进程记录</view>
+
+  <block wx:else>
+    <view
+      wx:for="{{items}}"
+      wx:key="task_id"
+      class="card item"
+      data-id="{{item.task_id}}"
+      bindtap="onOpen"
+    >
+      <view class="row">
+        <text class="pill {{item.status}}">{{item.statusLabel}}</text>
+        <text class="muted">日志 {{item.log_count || 0}}</text>
+      </view>
+      <view class="title">{{item.name || '未命名流程'}}</view>
+      <view class="muted">{{item.task_id}}</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,332 @@
+.mrev-stage {
+  --ink: #102033;
+  --muted: #5c6b7c;
+  --line: rgba(16, 32, 51, 0.1);
+  --brand: #1a6bff;
+  --brand-deep: #0d4fd6;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) auto minmax(240px, 1fr);
+  gap: 24px;
+  align-items: center;
+  padding: 28px 20px;
+  font-family: "Manrope", "Noto Sans SC", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 480px at 8% -8%, #c8daf5 0%, transparent 55%),
+    radial-gradient(700px 420px at 100% 0%, #d5ebe4 0%, transparent 50%),
+    linear-gradient(160deg, #edf2f7, #e2e9f1 50%, #eef3f8);
+}
+
+.mrev-rail {
+  max-width: 340px;
+  justify-self: end;
+}
+.mrev-rail-right {
+  justify-self: start;
+}
+.mrev-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: var(--brand-deep);
+  margin-bottom: 8px;
+}
+.mrev-rail h1 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.mrev-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.mrev-steps {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.mrev-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+.mrev-links a {
+  color: var(--brand-deep);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.mrev-phone {
+  width: 390px;
+  height: 780px;
+  border-radius: 40px;
+  padding: 11px;
+  background: linear-gradient(160deg, #1b2430, #0b1220);
+  box-shadow: 0 22px 50px rgba(16, 32, 51, 0.28);
+}
+.mrev-phone-inner {
+  position: relative;
+  height: 100%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #f4f7fb;
+  display: flex;
+  flex-direction: column;
+}
+.mrev-notch {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 26px;
+  border-radius: 18px;
+  background: #0b1220;
+  z-index: 2;
+}
+.mrev-top {
+  padding: 42px 16px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.mrev-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.mrev-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.mrev-refresh {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  height: 32px;
+  padding: 0 10px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mrev-body {
+  flex: 1;
+  overflow: auto;
+  padding: 6px 14px 18px;
+}
+.mrev-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #102033;
+  color: #fff;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 11px;
+}
+.mrev-banner b {
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+.mrev-banner span {
+  opacity: 0.75;
+}
+.mrev-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 28px 8px;
+}
+.mrev-card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(16, 32, 51, 0.04);
+}
+.mrev-card:disabled {
+  opacity: 0.6;
+}
+.mrev-card-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brand-deep);
+  margin-bottom: 4px;
+}
+.mrev-card-title {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mrev-card-meta {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+  word-break: break-all;
+}
+.mrev-back {
+  border: 0;
+  background: transparent;
+  color: var(--brand-deep);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.mrev-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 8px 0 6px;
+}
+.mrev-draft {
+  width: 100%;
+  min-height: 160px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  background: #fff;
+}
+.mrev-input {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  background: #fff;
+}
+.mrev-tech {
+  margin-top: 10px;
+  background: #eef2f7;
+  border-radius: 12px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #334155;
+  word-break: break-all;
+}
+.mrev-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mrev-btn {
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mrev-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.mrev-btn.primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  color: #fff;
+}
+.mrev-btn.danger {
+  background: #fff;
+  border: 1px solid #f0c4c4;
+  color: #d14343;
+}
+.mrev-done {
+  margin-top: 12px;
+  background: #e7f8f1;
+  color: #0b7a54;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.mrev-pc-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--brand-deep);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mrev-trace-title {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.mrev-trace-list {
+  display: grid;
+  gap: 8px;
+  max-height: 640px;
+  overflow: auto;
+}
+.mrev-trace {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  border-left: 3px solid #94a3b8;
+}
+.mrev-trace.ok {
+  border-left-color: #0f9f6e;
+}
+.mrev-trace.bad {
+  border-left-color: #d14343;
+}
+.mrev-trace-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+}
+.mrev-trace-path {
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  word-break: break-all;
+}
+.mrev-trace-detail {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 1080px) {
+  .mrev-stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .mrev-rail,
+  .mrev-rail-right {
+    justify-self: center;
+    max-width: 420px;
+  }
+}

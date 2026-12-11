@@ -1,0 +1,52 @@
+# GitHub Actions 自动部署
+
+目标仓库：[Tewelve-creator/Ai-Agent-](https://github.com/Tewelve-creator/Ai-Agent-)
+生产地址：http://23.141.172.178
+
+推送 main 后，GitHub Actions 会检查前端类型并生成生产文件，测试生产访问控制，使用临时 PostgreSQL + pgvector 验证全新数据库迁移，全部通过后发布到服务器。Pull Request 只运行检查，不访问服务器。
+
+## 一次性配置
+
+1. 在 GitHub 仓库 Settings → Secrets and variables → Actions 创建：
+   - Secret SSH_PRIVATE_KEY：专门用于 CI 的 Ed25519 私钥全文。
+   - Secret SSH_KNOWN_HOSTS：已核实的服务器 SSH 主机公钥行。
+   - Variable DEPLOY_HOST：23.141.172.178。
+   - Variable DEPLOY_ENABLED：首次准备时设为 false，服务器接收器安装完成后再设为 true。未启用时仅运行构建测试。
+   私钥只存 GitHub Secrets，不提交到仓库，不粘贴到聊天。
+2. 在服务器 root 终端，从已核实的本仓库副本执行：
+   ```bash
+   CI_SSH_PUBLIC_KEY='ssh-ed25519 替换为CI公钥' bash scripts/deploy/bootstrap-ci.sh
+   ```
+   该脚本只安装部署接收器并保留旧版本为回滚目标。CI 公钥受到 forced command 限制，不能用作交互式 SSH、端口转发或文件传输。
+3. 确认 SSH Secrets 已保存、服务器接收器已安装，将 DEPLOY_ENABLED 设为 true，再在 Actions 页面运行 Build and deploy AI Agent，或推送 main。
+
+CI 持续使用的密钥与聊天中一次性部署授权是两把不同的密钥。一次性授权可在配置完成后移除；CI 公钥必须保留，之后的自动部署才可运行。
+
+## 发布行为
+
+- 运行目录：/opt/ai-agent/current，版本位于 /opt/ai-agent/releases。
+- 环境配置仍由 /opt/ai-agent/.env 管理。
+- 账号、上传和生成文件链接到现有 backend/storage、backend/generated，发布包不包含这些数据。
+- 依赖没变化时复用现有虚拟环境；发生变化时为新版本建立独立环境。
+- 更新前短暂停止后端，备份 PostgreSQL、账号和配置，再执行 Alembic 迁移。
+- 更新后检查 ready；不通过则切回旧后端版本并重启。
+- 数据库迁移不自动逆向执行。迁移必须向后兼容；不兼容时应在维护窗口按备份恢复。
+- 前端在后端通过检查后原子切换到新版本。
+- Nginx、数据库、Redis、MinIO 保留现有配置与数据。
+- 生产环境不自动创建固定密码演示账号，旧用户名管理员注册、匿名和演示入口保持关闭。
+- 当前仍使用 HTTP/IP；HTTPS 和 TURN 没有在此流水线中新增。
+
+## 查看和维护
+
+GitHub Actions 页面可查看构建和部署日志。服务器检查：
+
+```bash
+systemctl status ai-agent-backend --no-pager
+journalctl -u ai-agent-backend -n 100 --no-pager
+cat /opt/ai-agent-deploy/deployed-commit
+curl -fsS http://127.0.0.1:8000/api/v1/health
+```
+
+备份目录 /var/backups/ai-agent/ci-时间-提交号 含密钥和业务数据，仅 root 可读。
+旧版本和备份默认保留，需定期按磁盘空间和保留策略清理。
+首次安装依赖耗时较长；不要在 GitHub 运行中重复点击发布。

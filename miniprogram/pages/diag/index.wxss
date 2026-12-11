@@ -1,0 +1,98 @@
+.page {
+  padding: 24rpx 24rpx 64rpx;
+  background: #f5f0ea;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(26, 21, 35, 0.04);
+}
+.h {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #1a1523;
+  margin-bottom: 16rpx;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 10rpx 0;
+  font-size: 24rpx;
+}
+.k { color: #8a8078; flex-shrink: 0; }
+.v { color: #1a1523; text-align: right; word-break: break-all; }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 20rpx; }
+.muted { color: #8a8078; font-size: 22rpx; }
+.tip { margin-top: 8rpx; }
+
+.kpi {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 8rpx;
+}
+.kpi-i {
+  flex: 1;
+  background: #f7f2ec;
+  border-radius: 14rpx;
+  padding: 16rpx 8rpx;
+  text-align: center;
+}
+.kpi-i.warn { background: #f8e8e4; }
+.kpi-i .n { font-size: 32rpx; font-weight: 800; color: #1a1523; }
+.kpi-i .l { font-size: 20rpx; color: #8a8078; margin-top: 4rpx; }
+
+.log {
+  margin-top: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1px solid rgba(26, 21, 35, 0.06);
+}
+.log-top {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+.method { color: #7a3e1d; }
+.status.ok { color: #0f6a5a; }
+.status.bad { color: #b33a2b; }
+.ms { color: #5c4f43; }
+.tag {
+  font-size: 18rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  background: #f0e4d8;
+  color: #7a3e1d;
+}
+.log-url {
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #5c4f43;
+  word-break: break-all;
+}
+.log-id {
+  font-size: 18rpx;
+  color: #a09890;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.actions button { width: 100%; }
+.mt { margin-top: 16rpx; }
+.btn-primary {
+  background: #7a3e1d;
+  color: #fff;
+  border-radius: 14rpx;
+  font-weight: 700;
+}
+.btn-ghost {
+  background: #f7f2ec;
+  color: #1a1523;
+  border-radius: 14rpx;
+  font-weight: 700;
+  border: none;
+}

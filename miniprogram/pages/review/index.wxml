@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="card tip">
+    <view class="section-title">待人工审核</view>
+    <view class="muted">工作流暂停节点 · 改稿后通过/驳回（移动决策层）</view>
+    <view wx:if="{{items.length>0}}" class="notice">有 {{items.length}} 条待审消息，点下方处理</view>
+    <view wx:else class="muted">暂无新消息</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="muted center">加载中…</view>
+  <view wx:elif="{{items.length===0}}" class="empty">暂无待审。PC 跑到人工审核后，王主管/小李「待审」会同步出现。</view>
+
+  <block wx:else>
+    <view
+      wx:for="{{items}}"
+      wx:key="task_id"
+      class="card item"
+      data-id="{{item.task_id}}"
+      data-workflow-id="{{item.workflow_id}}"
+      data-name="{{item.name}}"
+      data-subject="{{item.email_subject}}"
+      hover-class="item-hover"
+      bindtap="onOpen"
+    >
+      <view class="row">
+        <text class="pill">待审</text>
+        <text class="muted flex1">{{item.name}}</text>
+        <text class="chev">›</text>
+      </view>
+      <view class="title">{{item.email_subject || item.name || '未命名'}}</view>
+      <view class="muted truncate">{{item.draftPreview}}</view>
+      <view class="tap-hint">点击办理</view>
+    </view>
+  </block>
+</view>

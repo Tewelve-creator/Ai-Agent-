@@ -1,0 +1,35 @@
+<!-- 打卡首页：操作区用 view 模拟按钮，避免原生 button 被遮罩/样式挡住无响应 -->
+<view class="page">
+  <view class="card">
+    <view class="section-title">今日考勤</view>
+    <view class="muted">班次：{{shiftName || '—'}}</view>
+    <view class="muted">上班：{{checkInText}}{{checkInStatus ? '（'+checkInStatus+'）' : ''}}</view>
+    <view class="muted">下班：{{checkOutText}}{{checkOutStatus ? '（'+checkOutStatus+'）' : ''}}</view>
+    <view class="muted">人脸：{{enrolled ? '已录入' : '未录入'}}</view>
+    <view wx:if="{{demo}}" class="banner">演示数据</view>
+    <view wx:if="{{tip}}" class="banner">{{tip}}</view>
+    <view wx:if="{{checkInDone}}" class="banner ok">今日上班已记入（{{checkInSourceLabel}}），无需再点「上班打卡」</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">生效班次窗口</view>
+    <view class="muted">{{rulesText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">操作</view>
+    <view class="tap-btn btn-ghost" hover-class="tap-btn-hover" hover-stay-time="80" bindtap="goEnroll">
+      {{enrolled ? '重新录入人脸' : '录入人脸'}}
+    </view>
+    <view class="tap-btn btn-primary mt" hover-class="tap-btn-hover" hover-stay-time="80" bindtap="goPunchIn">
+      {{checkInDone ? '上班已完成' : '上班打卡'}}
+    </view>
+    <view class="tap-btn btn-ghost mt" hover-class="tap-btn-hover" hover-stay-time="80" bindtap="goPunchOut">
+      {{checkOutDone ? '下班已完成' : '下班打卡'}}
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="muted">现场打卡需摄像头拍照。漏打/忘记打卡请在 PC「考勤中心 → 补卡申请」提交；审核通过后本页会显示已打卡，不必再现场打一次。</view>
+  </view>
+</view>

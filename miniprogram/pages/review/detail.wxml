@@ -1,0 +1,59 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="muted center">加载待审详情…</view>
+
+  <view wx:elif="{{error}}" class="card">
+    <view class="section-title">无法打开待审</view>
+    <view class="muted">{{error}}</view>
+    <view class="muted mt">task：{{taskId || '-'}}</view>
+    <button class="btn-primary mt" bindtap="onRetry">重试</button>
+    <button class="btn-ghost mt" bindtap="onBack">返回列表</button>
+  </view>
+
+  <block wx:elif="{{ready}}">
+    <view class="card">
+      <view class="section-title">{{name}}</view>
+      <view class="muted">邮件：{{emailSubject || '-'}}</view>
+      <view class="muted">task：{{taskId}}</view>
+    </view>
+
+    <view class="card">
+      <view class="draft-head">
+        <view class="section-title">回复草稿</view>
+        <view class="ai-block">
+          <view class="ai-title">AI 改稿</view>
+          <view class="muted ai-tip">针对上方长草稿一键改写（复杂任务主能力）</view>
+          <view class="ai-styles">
+            <view
+              wx:for="{{styles}}"
+              wx:key="key"
+              class="chip {{rewriting?'dim':''}}"
+              data-style="{{item.key}}"
+              bindtap="onAiRewrite"
+            >AI · {{item.label}}</view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{rewriting}}" class="ai-hint">AI 改写中…</view>
+      <view wx:elif="{{aiHint}}" class="ai-hint">{{aiHint}}</view>
+      <textarea
+        class="area"
+        maxlength="-1"
+        value="{{draft}}"
+        bindinput="onDraft"
+        placeholder="可直接改稿后通过，或点上方「AI 改稿」"
+      />
+    </view>
+
+    <view class="card">
+      <view class="section-title">审核意见</view>
+      <textarea
+        class="area short"
+        value="{{comment}}"
+        bindinput="onComment"
+        placeholder="{{requireReason ? '驳回原因（必填）' : '可选说明'}}"
+      />
+      <button class="btn-primary mt" loading="{{acting}}" bindtap="onApprove">通过并继续</button>
+      <button class="btn-ghost mt" loading="{{acting}}" bindtap="onReject">驳回</button>
+    </view>
+  </block>
+</view>

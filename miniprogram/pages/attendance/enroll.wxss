@@ -1,0 +1,56 @@
+.page { padding-bottom: 48rpx; }
+
+/* 固定预览区高度，避免原生 camera 视觉溢出挡住下方按钮 */
+.camera-wrap {
+  width: 100%;
+  height: 420rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  position: relative;
+  background: #1a1523;
+}
+.camera-wrap .camera {
+  width: 100%;
+  height: 420rpx;
+}
+.camera-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16rpx 24rpx 24rpx;
+  display: flex;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+.cover-btn {
+  min-width: 240rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+  background: rgba(122, 62, 29, 0.92);
+  border-radius: 16rpx;
+}
+.placeholder {
+  height: 360rpx;
+  border-radius: 16rpx;
+  background: #1a1523;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx;
+  text-align: center;
+}
+.preview {
+  margin-top: 8rpx;
+  width: 100%;
+  height: 420rpx;
+  border-radius: 16rpx;
+  background: #eee;
+}
+.mt { margin-top: 16rpx; }
+button { margin: 0; }

@@ -1,0 +1,34 @@
+.page { padding-bottom: 40rpx; }
+.tip { margin-bottom: 0; }
+.notice {
+  margin-top: 12rpx;
+  padding: 12rpx 16rpx;
+  border-radius: 12rpx;
+  background: #fff4e5;
+  color: #9a5b00;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+.item .title { font-weight: 800; margin: 10rpx 0; }
+.item-hover { opacity: 0.86; }
+.row { display: flex; gap: 12rpx; align-items: center; }
+.flex1 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chev { color: #b08a6a; font-size: 36rpx; font-weight: 700; line-height: 1; }
+.tap-hint {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #7a3e1d;
+  font-weight: 700;
+}
+.pill {
+  font-size: 20rpx; font-weight: 800; padding: 4rpx 12rpx; border-radius: 999rpx;
+  background: #fff4e5; color: #9a5b00;
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.empty, .center { text-align: center; color: var(--muted); padding: 80rpx 40rpx; }

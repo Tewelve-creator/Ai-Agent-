@@ -1,0 +1,157 @@
+.hero .section-title {
+  margin-bottom: 16rpx;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 10rpx;
+  font-size: 26rpx;
+}
+
+.meta-k {
+  width: 120rpx;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.meta-v {
+  flex: 1;
+  color: #3a322c;
+}
+
+.pill {
+  font-size: 22rpx;
+  font-weight: 700;
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+  background: #eee8e1;
+  color: #5c4f43;
+}
+
+.pill.waiting_human,
+.st-pill.waiting_human {
+  background: #fff4e5;
+  color: #9a5b00;
+}
+
+.pill.running,
+.st-pill.running {
+  background: #e8f0ff;
+  color: #1d4ed8;
+}
+
+.pill.success,
+.st-pill.success {
+  background: #e7f8f1;
+  color: #0b7a54;
+}
+
+.pill.failed,
+.st-pill.failed {
+  background: #fdecec;
+  color: #b42318;
+}
+
+.pill.idle,
+.st-pill.idle {
+  background: #f3f1ee;
+  color: #8a8178;
+}
+
+.pipe {
+  display: flex;
+  gap: 16rpx;
+  min-height: 96rpx;
+}
+
+.rail {
+  width: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #cfc6bc;
+  flex-shrink: 0;
+}
+
+.pipe.cur .dot {
+  background: var(--brand-deep);
+  box-shadow: 0 0 0 6rpx rgba(122, 62, 29, 0.15);
+}
+
+.pipe.success .dot {
+  background: #0b7a54;
+}
+
+.pipe.waiting_human .dot {
+  background: #9a5b00;
+}
+
+.pipe.running .dot {
+  background: #1d4ed8;
+}
+
+.pipe.failed .dot {
+  background: #b42318;
+}
+
+.line {
+  flex: 1;
+  width: 2rpx;
+  background: #e6dfd6;
+  margin: 6rpx 0 0;
+}
+
+.body {
+  flex: 1;
+  padding: 4rpx 0 28rpx;
+}
+
+.row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.step {
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.label {
+  margin-top: 6rpx;
+  font-size: 28rpx;
+  color: #2c2620;
+  font-weight: 600;
+}
+
+.pipe.cur .label {
+  color: var(--brand-deep);
+  font-weight: 800;
+}
+
+.st-pill {
+  font-size: 20rpx;
+  font-weight: 700;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  background: #f3f1ee;
+  color: #8a8178;
+}
+
+.mt {
+  margin-top: 16rpx;
+}
+
+button {
+  margin: 0;
+}

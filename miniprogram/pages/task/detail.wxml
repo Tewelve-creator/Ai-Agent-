@@ -1,0 +1,177 @@
+<view class="chat-page {{role==='boss'?'mode-boss':'mode-staff'}} {{overdue?'is-overdue':''}}" wx:if="{{item}}">
+  <view class="chat-head">
+    <view class="chat-head-main">
+      <view class="chat-title">{{item.title}}</view>
+      <view class="chat-meta">
+        <text class="status">{{statusLabel}}</text>
+        <text class="prio">{{priorityLabel}}</text>
+        <text wx:if="{{item.is_announce || (item.extra && item.extra.is_announce)}}" class="announce">通告</text>
+        <text class="dot">·</text>
+        <text>{{role==='boss' ? item.assignee_label : item.dispatcher_label}}</text>
+      </view>
+
+      <view class="desk-bar {{overdue ? 'warn' : (urgent ? 'urgent' : '')}}">
+        <view class="desk-due">
+          <text class="desk-k">截止</text>
+          <text class="desk-v">{{dueText || '未设'}}</text>
+        </view>
+        <view class="desk-remain">{{remainText || '按时推进'}}</view>
+      </view>
+
+      <view class="steps">
+        <view
+          wx:for="{{steps}}"
+          wx:key="key"
+          class="step {{item.state}}"
+        >
+          <view class="step-dot"></view>
+          <text class="step-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="brief" wx:if="{{brief}}">
+        <view class="brief-k">办理说明</view>
+        <view class="brief-v">{{brief}}</view>
+      </view>
+
+      <view class="wf-card" wx:if="{{hasWorkflow}}" bindtap="onOpenWorkflow">
+        <view class="wf-card-top">
+          <text class="wf-kicker">已关联智能流程</text>
+          <text class="wf-go">{{workflowReady ? '查看 →' : '启动中'}}</text>
+        </view>
+        <view class="wf-name">{{workflowName}}</view>
+        <view class="wf-hint">可选；日常办理仍以本会话为准</view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view
+    class="chat-scroll"
+    scroll-y
+    scroll-with-animation
+    scroll-into-view="{{scrollInto}}"
+  >
+    <view class="thread">
+      <view
+        wx:for="{{timeline}}"
+        wx:key="_key"
+        id="msg-{{item._key}}"
+        class="row row-{{item.align}}"
+      >
+        <view wx:if="{{item.align==='sys'}}" class="sys-pill">{{item.text}}</view>
+
+        <block wx:elif="{{item.align==='ai'}}">
+          <view class="ai-card">
+            <view class="name">AI</view>
+            <view class="bubble ai">{{item.text}}</view>
+            <view class="time" wx:if="{{item.at_label}}">{{item.at_label}}</view>
+          </view>
+        </block>
+
+        <block wx:elif="{{item.kind==='meeting' && item.meeting}}">
+          <view class="avatar" wx:if="{{item.align==='theirs'}}">{{item.avatarChar}}</view>
+          <view class="col">
+            <view class="name" wx:if="{{item.align==='theirs'}}">{{item.actor_label}}</view>
+            <view class="meeting-card {{item.align}}">
+              <view class="meeting-title">视频会议</view>
+              <view class="meeting-name">{{item.meeting.title}}</view>
+              <view class="meeting-code">会议号 {{item.meeting.meeting_code}}</view>
+              <view class="meeting-text">{{item.text}}</view>
+              <view class="meeting-actions">
+                <button
+                  size="mini"
+                  class="btn-ghost"
+                  data-code="{{item.meeting.meeting_code}}"
+                  catchtap="onCopyMeetingCode"
+                >复制会议号</button>
+              </view>
+            </view>
+            <view class="time" wx:if="{{item.at_label}}">{{item.at_label}}</view>
+          </view>
+        </block>
+
+        <block wx:else>
+          <view class="avatar" wx:if="{{item.align==='theirs'}}">{{item.avatarChar}}</view>
+          <view class="col">
+            <view class="name" wx:if="{{item.align==='theirs'}}">{{item.actor_label}}</view>
+            <view class="bubble {{item.align}} {{item.sendState}}">{{item.text}}</view>
+            <view class="time" wx:if="{{item.sendHint}}">{{item.sendHint}}</view>
+            <view class="time" wx:elif="{{item.at_label}}">{{item.at_label}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="chat-foot">
+    <scroll-view class="phrase-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="phrase-row">
+        <view
+          wx:for="{{quickPhrases}}"
+          wx:key="key"
+          class="phrase-chip"
+          data-text="{{item.text}}"
+          bindtap="onQuickPhrase"
+        >{{item.text}}</view>
+      </view>
+    </scroll-view>
+
+    <view class="quick" wx:if="{{role==='staff'}}">
+      <button
+        wx:if="{{item.status==='dispatched'}}"
+        size="mini"
+        class="btn-primary"
+        loading="{{acting}}"
+        bindtap="onClaim"
+      >接收并办理</button>
+      <button
+        wx:if="{{item.status==='claimed'}}"
+        size="mini"
+        class="btn-primary"
+        loading="{{acting}}"
+        bindtap="onStart"
+      >开始办理</button>
+      <button
+        wx:if="{{item.status==='claimed' || item.status==='in_review'}}"
+        size="mini"
+        class="btn-primary"
+        loading="{{acting}}"
+        bindtap="onComplete"
+      >标记完成</button>
+    </view>
+    <view class="quick" wx:else>
+      <button
+        wx:if="{{item.status!=='done' && item.status!=='rejected'}}"
+        size="mini"
+        class="btn-ghost"
+        loading="{{acting}}"
+        bindtap="onUrge"
+      >催办</button>
+      <button
+        size="mini"
+        class="btn-primary"
+        loading="{{acting}}"
+        bindtap="onShareMeeting"
+      >分享会议号</button>
+    </view>
+
+    <view class="composer">
+      <button
+        size="mini"
+        class="btn-ghost ai-btn"
+        loading="{{aiAssisting}}"
+        bindtap="onAiAssist"
+      >AI 帮写</button>
+      <input
+        class="input"
+        placeholder="围绕这件事留言…"
+        value="{{draft}}"
+        bindinput="onDraft"
+        confirm-type="send"
+        bindconfirm="onSend"
+      />
+      <button size="mini" class="btn-primary send" loading="{{sending}}" bindtap="onSend">发送</button>
+    </view>
+    <view wx:if="{{aiHint}}" class="ai-foot-hint">{{aiHint}}</view>
+  </view>
+</view>

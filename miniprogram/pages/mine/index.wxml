@@ -1,0 +1,100 @@
+<view class="page">
+  <view class="profile card">
+    <view class="avatar {{role === 'boss' ? 'boss' : 'staff'}}">{{avatarText}}</view>
+    <view class="profile-main">
+      <view class="name">{{userLabel || '未登录'}}</view>
+      <view class="muted">{{title}} · {{roleLabel}}</view>
+      <view class="muted tiny">{{ownerShort}}</view>
+      <view class="muted tiny">{{phoneLine}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view
+      class="tap-btn btn-ghost mini"
+      hover-class="tap-btn-hover"
+      hover-stay-time="80"
+      bindtap="onLogout"
+    >退出登录</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">快捷入口</view>
+    <navigator url="/pages/drafts/index" class="row-link">
+      <text>邮件草稿（只读）</text>
+      <text class="muted">›</text>
+    </navigator>
+    <navigator url="/pages/observe/index" class="row-link">
+      <text>流程进程</text>
+      <text class="muted">›</text>
+    </navigator>
+    <navigator url="/pages/review/index" open-type="switchTab" class="row-link">
+      <text>待审中心</text>
+      <text class="muted">›</text>
+    </navigator>
+    <navigator url="/pages/task/index" open-type="switchTab" class="row-link">
+      <text>任务中心</text>
+      <text class="muted">›</text>
+    </navigator>
+  </view>
+
+  <view class="card">
+    <view class="demo-head" bindtap="onToggleDemo">
+      <view>
+        <view class="section-title">答辩 / 联调工具</view>
+        <view class="muted tip-line">日常使用可忽略 · 点此{{demoOpen ? '收起' : '展开'}}</view>
+      </view>
+      <text class="demo-caret">{{demoOpen ? '收起' : '展开'}}</text>
+    </view>
+
+    <block wx:if="{{demoOpen}}">
+      <view class="demo-block">
+        <view class="demo-label">会议下发</view>
+        <view class="muted tip-line">不绑交办：下属首页收会议号</view>
+        <button
+          wx:if="{{role==='boss'}}"
+          class="btn-primary mt"
+          loading="{{meetingBusy}}"
+          bindtap="onBroadcastMeeting"
+        >下发会议号给全体下属</button>
+        <view wx:else class="muted tip-line mt">下属视角：回首页看会议邀请</view>
+      </view>
+
+      <view class="demo-block">
+        <view class="demo-label">任务下发</view>
+        <view class="muted tip-line">通告 / 交办 / 催办 / 紧急</view>
+        <button
+          wx:if="{{role==='boss'}}"
+          class="btn-primary mt"
+          loading="{{announceBusy}}"
+          bindtap="onBroadcastAnnounce"
+        >下发任务</button>
+        <view wx:else class="muted tip-line mt">下属视角：到任务中心查看</view>
+      </view>
+
+      <view class="demo-block">
+        <view class="demo-label">答辩数据</view>
+        <view class="muted tip-line">灌入交办样例 + 客户询价邮件</view>
+        <button class="btn-primary mt" loading="{{seeding}}" bindtap="onSeedDefense">灌入答辩模拟数据</button>
+        <button class="btn-ghost mt" loading="{{pushing}}" bindtap="onSimulatePushHere">自测：生成本地待审样例</button>
+        <view class="muted tip-line mt">当前 owner（调试）</view>
+        <view class="owner-id" bindtap="onCopyOwnerId">{{ownerId || '-'}}（点按复制）</view>
+      </view>
+
+      <view class="demo-block">
+        <view class="demo-label">运行诊断</view>
+        <view class="muted tip-line">Request-Id · 延迟 · SWR · 离线发件箱</view>
+        <navigator url="/pages/diag/index" class="row-link">
+          <text>打开技术诊断页</text>
+          <text class="muted">›</text>
+        </navigator>
+      </view>
+
+      <view class="demo-block">
+        <view class="demo-label">联调</view>
+        <view class="muted">API：{{apiBase}}</view>
+        <view class="muted">关闭合法域名校验 · 后端需 8000</view>
+      </view>
+    </block>
+  </view>
+</view>

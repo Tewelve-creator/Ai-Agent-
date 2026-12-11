@@ -1,0 +1,44 @@
+<view class="page" wx:if="{{snap}}">
+  <view class="card hero">
+    <view class="section-title">{{snap.name}}</view>
+    <view class="meta-row">
+      <text class="meta-k">状态</text>
+      <text class="pill {{snap.status}}">{{statusLabel}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-k">当前步骤</text>
+      <text class="meta-v">第 {{snap.current_superstep || '-'}} 步 · {{currentLabel}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">进程</view>
+    <view
+      wx:for="{{pipeline}}"
+      wx:key="node_id"
+      class="pipe {{item.status}} {{item.is_current?'cur':''}}"
+    >
+      <view class="rail">
+        <view class="dot"></view>
+        <view wx:if="{{index < pipeline.length - 1}}" class="line"></view>
+      </view>
+      <view class="body">
+        <view class="row1">
+          <text class="step">{{item.stepLabel}}</text>
+          <text class="st-pill {{item.status}}">{{item.statusLabel}}</text>
+        </view>
+        <view class="label">{{item.labelCn}}</view>
+      </view>
+    </view>
+    <view wx:if="{{!pipeline || pipeline.length===0}}" class="muted">暂无进程节点</view>
+  </view>
+
+  <view class="card" wx:if="{{snap.status==='waiting_human'}}">
+    <button class="btn-primary" bindtap="goReview">去待审办理</button>
+  </view>
+
+  <view class="card" wx:elif="{{snap.status==='running'}}">
+    <view class="muted">流程仍在进行中。可下拉刷新进程列表，或通知经办人关注进度（催办演示）。</view>
+    <button class="btn-ghost mt" bindtap="onUrge">催办提醒（演示）</button>
+  </view>
+</view>

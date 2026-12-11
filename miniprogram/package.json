@@ -1,0 +1,14 @@
+{
+  "name": "aioffice-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Office 微信小程序（登录守卫单元测试）",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

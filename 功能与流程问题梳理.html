@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>功能完整性与流程合理性梳理 · AI Agent 智能自动化办公系统</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#1e293b; --ink2:#475569; --ink3:#64748b;
+    --line:#e2e8f0; --line2:#cbd5e1; --brand:#2563eb; --brand-soft:#eff6ff;
+    --p0:#dc2626; --p0-bg:#fef2f2; --p1:#ea580c; --p1-bg:#fff7ed;
+    --p2:#64748b; --p2-bg:#f1f5f9; --ok:#059669; --ok-bg:#ecfdf5;
+    --mono:"Consolas","SFMono-Regular",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;
+    font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 28px 72px}
+  header.top{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 62%,#3b82f6 100%);
+    color:#fff;border-radius:16px;padding:34px 38px;box-shadow:0 10px 30px rgba(37,99,235,.18)}
+  header.top .eyebrow{font-size:12px;letter-spacing:.18em;opacity:.82;text-transform:uppercase}
+  header.top h1{margin:10px 0 8px;font-size:27px;line-height:1.35;font-weight:700}
+  header.top p{margin:0;opacity:.9;font-size:13.5px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24);
+    border-radius:999px;padding:5px 13px;font-size:12px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0 30px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .stat b{display:block;font-size:26px;line-height:1.2;color:var(--brand);font-weight:700}
+  .stat small{color:var(--ink3);font-size:12px}
+  h2{font-size:20px;margin:38px 0 6px;padding-left:13px;border-left:4px solid var(--brand)}
+  h2 .en{font-size:12px;color:var(--ink3);font-weight:400;margin-left:10px;letter-spacing:.06em}
+  .lead{color:var(--ink2);margin:0 0 18px;font-size:13.5px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin-bottom:13px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+  .item .hd{display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}
+  .id{font-family:var(--mono);font-size:12px;color:var(--brand);background:var(--brand-soft);
+    border-radius:6px;padding:3px 8px;flex:none;margin-top:2px}
+  .ttl{font-size:15.5px;font-weight:700;flex:1;line-height:1.5}
+  .badge{font-size:11px;font-weight:700;border-radius:6px;padding:3px 9px;flex:none;margin-top:2px;white-space:nowrap}
+  .b0{color:var(--p0);background:var(--p0-bg);border:1px solid #fecaca}
+  .b1{color:var(--p1);background:var(--p1-bg);border:1px solid #fed7aa}
+  .b2{color:var(--p2);background:var(--p2-bg);border:1px solid var(--line2)}
+  .row{display:grid;grid-template-columns:64px 1fr;gap:8px;margin:5px 0;font-size:13.2px;color:var(--ink2)}
+  .row .k{color:var(--ink3);font-size:12.5px;padding-top:1px}
+  .row .v strong{color:var(--ink);font-weight:600}
+  code{font-family:var(--mono);font-size:12.3px;background:#f1f5f9;color:#0f172a;
+    border-radius:4px;padding:1px 5px;word-break:break-all}
+  .ev{background:#f8fafc;border-left:3px solid var(--line2);border-radius:0 6px 6px 0;
+    padding:8px 12px;margin:4px 0;font-family:var(--mono);font-size:12.2px;color:#334155;
+    line-height:1.7;word-break:break-word}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;font-size:13.2px;margin:14px 0 8px}
+  th{background:#f8fafc;color:var(--ink2);text-align:left;font-weight:600;padding:11px 14px;
+    border-bottom:1px solid var(--line);font-size:12.5px}
+  td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td:first-child{font-family:var(--mono);color:var(--brand);white-space:nowrap;font-size:12.3px}
+  .ok-box{background:var(--ok-bg);border:1px solid #a7f3d0;border-radius:12px;padding:18px 22px}
+  .ok-box h3{margin:0 0 10px;font-size:15px;color:var(--ok)}
+  .ok-box ul{margin:0;padding-left:20px;color:var(--ink2);font-size:13.2px}
+  .ok-box li{margin:5px 0}
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px 18px;
+    color:#78350f;font-size:13px;margin:16px 0}
+  footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--ink3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media print{body{background:#fff}.wrap{max-width:none;padding:0}
+    header.top{box-shadow:none}.item,.stat,table{break-inside:avoid;box-shadow:none}}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}
+    .row{grid-template-columns:1fr;gap:2px}.row .k{font-weight:600}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">Project Diagnostic Report</div>
+  <h1>功能完整性与流程合理性梳理</h1>
+  <p>AI Agent 智能自动化办公系统 · 按「功能不完全」与「流程不合理」两个维度逐条核查</p>
+  <div class="meta">
+    <span>核查日期：2026-12-10</span>
+    <span>项目：E:/Users/i/Desktop/项目汇总/ai-agent</span>
+    <span>方式：静态扫描 + OpenAPI 比对 + 带真实票据的接口实测</span>
+    <span>结论：只检查，未修改项目文件</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>271</b><small>后端路由（235 个路径），与前端调用基本对齐</small></div>
+  <div class="stat"><b>12 + 12</b><small>功能不完全 / 流程不合理条目</small></div>
+  <div class="stat"><b>3 / 9</b><small>集成连接器未配置（SMTP / Embedding / Playwright）</small></div>
+  <div class="stat"><b>24</b><small>本轮实测问题条目（含 6 条已澄清的非问题）</small></div>
+</div>
+
+<div class="note">
+  <strong>一句话结论：</strong>路由和接口层是通的，问题集中在「演示态能力」——多个核心模块表面可跑通、实际由 mock / 占位 / 本地模拟撑着；同时数据归属、角色校验、状态视图等几处流程设计会让演示「时好时坏」。下面每条都附了可复现的证据位置。
+</div>
+
+<!-- ============ A ============ -->
+<h2>A. 功能不完全<span class="en">Incomplete Features</span></h2>
+<p class="lead">指「模块看起来有，但真实能力缺失或由模拟数据代替」。按对答辩演示的影响分级。</p>
+
+<div class="item">
+  <div class="hd"><span class="id">A1</span><span class="ttl">多 Agent 编排：7 个 Agent 中大部分是 mock 名单，不真实调用</span><span class="badge b0">P0</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>编排层用一张硬编码名单"扮演"各模块 Agent</strong>，只有 PPT 少数分支真正调用业务接口。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">backend/app/agents/orchestrator/graph.py:21-30　# 仅 mock 名单，不真实调用其他成员接口　MOCK_AGENTS = [email_agent, rag_agent, excel_agent, ppt_agent, browser_agent, calendar_agent, attendance_agent]
+graph.py:621　"已完成多 Agent 协同（以 mock 为主）。任务「…」经 … 处理后汇总。"
+实测：POST /api/v1/agents/run「查询本月考勤并生成汇报PPT」→ 7 条日志，考勤 Agent 明标【mock】，仅 PPT 真调接口</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">README 承诺「第三阶段由工作流 / 多 Agent 统一编排各模块」未兑现；演示中被追问"这个 Agent 真的做了什么"会露馅。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A2</span><span class="ttl">工作流节点：只有邮件相关走真实 API，其余节点为 mock / 跳过</span><span class="badge b0">P0</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>AI 生成、条件分支、延时、自动发送、归档、知识库检索节点都不执行真实逻辑</strong>。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">workflow_runner.py:300　"""执行单个节点：邮件相关走 /email API，其余暂 mock。"""
+workflow_runner.py:774 / 782 / 799 / 839 / 876　条件分支 / 延时等待 / 自动发送 / 归档 / 通用节点 均标【mock】
+实测：demo5_wf_01 run → 7 条日志，含「执行节点「AI 处理」(llm)【mock】」</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">工作流能"跑完"并给出成功态，但产出是拼装的日志文本，不是真实业务结果。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A3</span><span class="ttl">工作流产出的待审草稿正文为空，人工审核无内容可审</span><span class="badge b0">P0</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>流程停在 waiting_human，日志宣称"已写入草稿箱"，但草稿只有标题、body 为空</strong>。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">实测 POST /api/v1/workflow/demo5_wf_01/run
+  status = waiting_human；next_action.draft = ""
+  日志：「已将待审核回复写入邮件草稿箱 id=27（请到邮件模块「草稿箱」核对）」
+  查 GET /api/v1/email?folder=drafts → id=27  subject="[工作流待审核] Re: …"  body=""</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">A2 的 mock 直接导致 A3：审核环节拿不到草稿正文，业务闭环断在第一步。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A4</span><span class="ttl">RAG 语义检索退化为哈希向量占位，出现明显误命中</span><span class="badge b0">P0</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>未配置 EMBEDDING_MODEL，向量分不可信；问 A 命中 B 却仍给出高分 citation</strong>。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">GET /api/v1/integration/ → embedding: unconfigured「未配置 EMBEDDING_MODEL，RAG 使用哈希向量占位」
+integration_service.py:123 / 195　"未配置时 RAG 使用哈希向量占位，仅适合演示"
+实测 POST /api/v1/rag/query「公司的差旅报销标准是多少」→ mode=retrieve_hybrid
+  命中「标准版席位年费报价.txt」：bm25_score=-2.1188（字面几乎不匹配）、vector_score=0.8471、综合 0.5293 排第 1</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">界面显示"检索到 1 条引用 + 相关度分数"，但语义并不成立；知识库问答可信度存疑。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A5</span><span class="ttl">邮件"发送"不真实投递，模块本质是收件箱 + 本地草稿</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>SMTP 未配置，且数据模型里根本没有"发送"状态</strong>。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">GET /api/v1/integration/ → smtp: unconfigured「未配置 SMTP，登录验证码使用演示模式」
+smtp_mail.py:74　raise RuntimeError("SMTP 未配置或仍为示例占位值")
+EmailCreate.status 只允许 unread / read / archived（实测传 status="sent" 返回 422）；source 只允许 demo / upload / system
+OpenAPI：/api/v1/email 无发信端点</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">对外发送能力缺失；登录验证码也是演示模式（回显），不是真实短信/邮件通道。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A6</span><span class="ttl">邮件"智能回复"只生成文本，忽略请求体且无确认发送闭环</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>reply 端点只读 email_id，取原邮件内容生成草稿，用户编辑后的正文会被静默丢弃；返回体不落库</strong>。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">email.py:174-181　async def reply_email(email_id, ...)：只接 email_id，用原 subject/sender/body 调 email_agent.reply_email
+实测返回 TaskResult：status=success，next_action="人工确认后发送"，output.reply 为 AI 草稿
+  → sent / drafts / inbox 均无新增；草稿正文还带占位符「[相关负责部门/姓名]」
+OpenAPI：/email 下无「确认并发送草稿」端点</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">生成 → 人工确认 → 发送 链路断开；前端若把编辑后内容放进 body 提交，接口完全不用。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A7</span><span class="ttl">会议邀请"模拟发送"，界面显示已发送但外部收不到</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">勾选 <code>send_invite</code> 后只在本地 sent 表插一条邀请邮件，不做真实投递。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">calendar_service.py:281　# 一期：勾选「发送会议邀请」时写入「已发送」邮件，模拟发出邀请（不单独 commit）
+实测 POST /api/v1/calendar {send_invite:true} → 200，随后 sent 出现「[会议邀请] …」；SMTP 未配置，无真实投递</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">「已发送」是本地状态而非投递状态，演示口径容易被误解。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A8</span><span class="ttl">浏览器自动化未启用；仅独立抓取接口是真联网</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">Playwright 未配置，点击/填表类浏览器自动化不可用。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">GET /api/v1/integration/ → playwright: unconfigured「Playwright 未启用（可在系统设置中开启）」
+澄清：POST /api/v1/browser/fetch 是真联网的（实测抓 https://www.baidu.com 返回 387 字正文，fetch_engine 有值）
+但 graph.py:27 的 browser_agent 属于 MOCK_AGENTS，多 Agent 编排内是 mock</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">需要区分「独立抓取可用」与「编排内是假的」；后者是答辩风险点。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A9</span><span class="ttl">附件下载会懒创建占位文件，用户拿到的不是原文件</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">MinIO 取不到附件时自动造一个占位文件保证"能下载"。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">email_service.py:367-371　content = minio_storage.get_bytes(key)
+  if content is None: # 懒创建占位文件，保证演示可下载
+      minio_storage.ensure_seed_attachments([meta]); content = minio_storage.get_bytes(key)</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">下载链路"成功"但内容伪造；之前灌入的 demo5_doc_0X 缺实体文件即属此类。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A10</span><span class="ttl">PPT 生成结果无历史列表，生成过的文件无法回溯</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><code>ppt_jobs</code> 有入库记录，但接口与前端都没有查看入口。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">OpenAPI /api/v1/ppt 仅 7 个路由：config / generate / outline / notes / illustrate / illustrate-slide / image / download
+实测 GET /api/v1/ppt/jobs → 404 Not Found
+此前灌数据已发现：ppt_jobs 入库但页面无历史列表</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">只能靠当次返回的 filename 下载，刷新后找不到历史产物。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A11</span><span class="ttl">人工审核 / 移动端推送是模拟收件箱，不是真实推送通道</span><span class="badge b2">P2</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">PC 到人审、推到手机是本地模拟表。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">workflow.py:52　"""答辩：模拟 PC 到人审并推到手机。"""
+mobile_push_demo_service.py:250 / 300　"Demo：跑到人工审核节点后模拟推送移动端" / "到达人工审核节点，已模拟推送移动端"</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">跨端协同仅演示态，无法对接真实消息通道。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">A12</span><span class="ttl">文档解析 / 多模态覆盖面有限，多处返回占位说明</span><span class="badge b2">P2</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">不支持的文件类型只给占位文本，音频未真正入模。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">document_parser.py:188-192　"【{filename}】暂不支持解析该文件类型，仅提供文件名与大小。"
+assistant.py:74　# 音频：允许上传；文本解析走 document_parser 占位说明（多模态入模后续接入）
+tools.py:345　"暂不支持纯扫描图片（无文字层）"；excel_service.py:13　.xls 暂不支持；rag_service.py:174　不支持的文件类型直接拒绝</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">上传类问答在部分格式上"能传不能用"。</div></div>
+</div>
+
+<!-- ============ B ============ -->
+<h2>B. 流程不合理<span class="en">Unreasonable Flows</span></h2>
+<p class="lead">指「链路设计本身有断点或契约冲突」，即使单个接口能返回 200，整体流程也走不顺。</p>
+
+<div class="item">
+  <div class="hd"><span class="id">B1</span><span class="ttl">演示数据绑定单一 owner，换账号后整个系统是空的</span><span class="badge b0">P0</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>所有数据挂在 admin 的 owner_id 下，用另一张票据登录看到 0 条</strong>。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">实测 admin：邮件 5 / 日程 8 / OA 4 / 工作流 5 / 派发 13 / 知识库 6
+用 POST /api/v1/auth/ticket 换匿名票据登录 → 上述模块全部为 0
+数据 owner_id 统一为 859c7d38-…（此前「每个模块加五条」灌的数据）</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">注册新账号、或从移动端入口登录，看到的是一个空系统；数据隔离做对了，但播种没跟上。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B2</span><span class="ttl">演示数据会被自动删除，且 source 枚举形成"灌了必被删"的悖论</span><span class="badge b0">P0</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong><code>ensure_seed()</code> 在每次邮件列表/详情查询时执行，删除所有 source=="demo" 的邮件</strong>；而合法的 source 只有 demo / upload / system。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">email_service.py:94　ensure_seed() 删除所有 source == "demo" 的邮件，且在列表/详情查询路径调用
+实测 POST /api/v1/email 传 source="probe" → 422，期望 'demo' | 'upload' | 'system'
+此前灌库用 source="upload" 才幸存；calendar / oa 的 ensure_seed 是空实现或全库计数判断，新账号永远空白</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">按"演示数据"语义灌入 → 刷新一次页面即清空；三个模块播种策略还不一致。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B3</span><span class="ttl">角色体系两套并行，会触发强制登出</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>账密登录硬编码 admin、注册即管理员，后端忽略 X-Demo-Role；前端却实现完整五角色 RBAC</strong>。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">.env：ALLOW_SELF_SELECT_ROLES=false、ADMIN_DEV_BYPASS=true
+auth_service.py:327　账密登录硬编码 ROLE_ADMIN；前端 constants/roles.ts 为五角色 RBAC
+后端 get_demo_role 忽略 X-Demo-Role
+实测 GET /api/v1/auth/session?client_role=employee → mismatch:true
+  → RoleChangeGuard 每 5s 轮询，2s 后强制登出</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">这就是"用着用着被踢回登录页"的直接原因，角色切换演示无法进行。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B4</span><span class="ttl">编排内部调用配置键漂移，换端口即静默降级为 mock</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>配置类定义的键名与编排层读取的键名不是同一个</strong>，且 .env 两个都没配。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">config.py:104　internal_api_base（env 键 INTERNAL_API_BASE）
+orchestrator/http_client.py:40　os.getenv("INTERNAL_API_BASE_URL") + 硬编码 http://127.0.0.1:8000
+.env 中两者均未配置</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">容器化 / 改端口部署时编排内部调用全部失败并静默降级成 mock——这也是 A1/A2 mock 如此密集的诱因之一。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B5</span><span class="ttl">首字 ≤5s 是展示层兜底，不是模型真提速</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>4.6s 推占位话术、真实内容到达后整段覆盖</strong>；真实长输出首 token 仍 12~18s。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">assistant.py:992　SSE 首字看门狗 4.6s 推「正在为你组织答案…」，明确注明不落库
+前端 onDone 用真实内容覆盖；done 事件带 first_token_ms
+此前两轮 × 6 场景验证：界面首字 ≤4.64s，但真实长输出仍超 5s</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">先蹦一句占位话、再被整段替换，体验割裂；这是上次按 SLA 要求做的兜底，用展示手段达标。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B6</span><span class="ttl">派发台视图契约不一致，非法状态静默返回全量</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v"><strong>box 只支持 4 个值，传状态名不报错且返回同一批 13 条</strong>，但 state_machine 对外暴露 5 个状态。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">实测 GET /api/v1/dispatch?box=inbox → 1；box=claimed / done / in_review / all → 均为 13（全量）
+接口 state_machine 对外暴露 5 个状态，前端按状态切视图时无法对应</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">按状态筛选看到的都是同一批数据，且没有任何错误提示。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B7</span><span class="ttl">健康检查"绿灯"不代表功能可用</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">只有 database 真探活，其余组件只回一个 "configured" 字符串。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">GET /api/v1/health/ready → checks: {application:ready, database:ready,
+  redis:"configured", object_storage:"configured", model_service:"configured"}
+而 /api/v1/integration/ 才给出 3 个 unconfigured（SMTP / Embedding / Playwright）</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">健康检查全绿时，发信、语义检索、浏览器自动化仍不可用。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B8</span><span class="ttl">mock 结果被当作正式结果输出，界面无法区分真假</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">summary 自己写着「以 mock 为主」，但接口 status 正常、前端正常展示。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">graph.py:621　结果文案直写「已完成多 Agent 协同（以 mock 为主）」却作为 result 返回
+adjudicate_service.py:328 / 332　驳回源直接置 {"status":"rejected","mock":True} 仍进入 _synthesize_inquiry_response
+前端 services/agents.ts 类型名直接叫 MockAgentCard；multiAgentLinks.ts:47 用 item.meta === "mock 结果" 判断</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">结果可信度无法从界面判断，答辩时真假数据混杂。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B9</span><span class="ttl">工作流"执行完成"与真实状态不符</span><span class="badge b1">P1</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">日志末尾宣称已写入草稿并给出跳转链接，实际 status=waiting_human、AI 节点 mock、草稿空。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">实测 run 返回：status=waiting_human，next_action={type:human_review, draft:"", ...}
+日志：「已将待审核回复写入邮件草稿箱 id=27」；artifacts=[{name:"draft_email_27", url:"/email?folder=drafts"}]
+同时 AI 节点标【mock】、草稿 body=""（见 A3）</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">用户以为流程走完，实际卡在人工审核且无可审内容。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B10</span><span class="ttl">草稿 / 回复 → 发送缺少闭环接口</span><span class="badge b2">P2</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">reply 只生成文本，EmailCreate.status 不含 sent，也没有"发送草稿"端点。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">email.py:174 reply 返回 next_action="人工确认后发送"，但 OpenAPI /email 下无对应发送端点
+EmailCreate.status 枚举：unread / read / archived</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">草稿无法在界面内确认发出，"人工审核"这一环落不了地。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B11</span><span class="ttl">工程基线与文档失真，改动不可回滚</span><span class="badge b2">P2</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">双轨迁移、README 与实现不符、人名残留、非 git 仓库。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">init_db() 用 create_all + 手写 ALTER，同时存在 25 个 alembic 迁移
+README 写 http://localhost:5173 与 --reload；实际 vite 强制 HTTPS、后端无 reload（改代码必须手动重启）
+README 仍留 5 个真实人名；graph.py:23-29 MOCK_AGENTS 名单也残留人名（此前只清了 PPT）
+项目不是 git 仓库，此前多轮改动无版本回滚能力</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">按文档操作会踩坑；一旦改坏无法回退。</div></div>
+</div>
+
+<div class="item">
+  <div class="hd"><span class="id">B12</span><span class="ttl">前端展示层与后端能力口径不一致</span><span class="badge b2">P2</span></div>
+  <div class="row"><div class="k">现象</div><div class="v">前端代码里直接用 Mock 命名、带默认样例，真假数据混排。</div></div>
+  <div class="row"><div class="k">证据</div><div class="v"><div class="ev">frontend/src/services/agents.ts:3　export interface MockAgentCard
+utils/multiAgentLinks.ts:47　item.meta === "mock 结果"
+utils/pptExample.ts:80　默认样例内容；pptDraft.ts:35　"避免仍显示默认 mock"
+components/Layout/RoleOnboarding.tsx:37　"空列表时不必造假数据"</div></div></div>
+  <div class="row"><div class="k">影响</div><div class="v">演示时真假数据混杂，容易被追问"这到底是真实结果还是样例"。</div></div>
+</div>
+
+<!-- ============ 优先级 ============ -->
+<h2>C. 修复优先级建议<span class="en">Recommended Order</span></h2>
+<table>
+  <tr><th style="width:70px">优先级</th><th style="width:230px">目标</th><th>建议动作</th></tr>
+  <tr><td>P0</td><td>让演示数据可信</td><td>B1 改为按 owner 自动播种（新账号首登即有演示数据）→ B2 去掉 ensure_seed 的删除行为、统一三个模块播种策略 → A1/A2 给 mock 加显式降级标记或接真实调用 → A3 修草稿为空 → A4 配置 EMBEDDING_MODEL 或明确标注"演示检索"</td></tr>
+  <tr><td>P1</td><td>补齐业务闭环</td><td>B3 收敛角色体系（统一 RBAC 或统一 admin）→ B4 统一内部调用配置键 → A5/A6/A7 明确"模拟发送"标识并补确认发送端点 → B5 统一首字 SLA 口径 → B6 修 box 契约 → B7 健康检查真探活 → A10 补 PPT 历史列表</td></tr>
+  <tr><td>P2</td><td>工程与文档收尾</td><td>B11 修正 README（HTTPS / 无 reload）、清除代码与文档人名、纳入 git → A9 去掉占位附件伪造 → A11/A12 在界面标注演示范围 → B12 统一前端命名与文案</td></tr>
+</table>
+
+<!-- ============ 澄清 ============ -->
+<h2>D. 已澄清的非问题<span class="en">False Alarms / By Design</span></h2>
+<div class="ok-box">
+  <h3>以下 6 条核查过，不算缺陷，避免误伤</h3>
+  <ul>
+    <li><strong>路由层是通的</strong>：271 个后端路由与前端调用基本对齐。第一版探活脚本因重复拼接 <code>/api/v1</code> 报出「142 处缺失 / 77 个 404」，全是假阳性，已修正重跑。</li>
+    <li><strong>浏览器抓取是真的</strong>：<code>POST /api/v1/browser/fetch</code> 实测抓百度返回 387 字正文。只有多 Agent 编排内的 browser_agent 属于 mock 名单。</li>
+    <li><strong>邮件 reply 不是空返回</strong>：响应模型是 <code>TaskResult</code>（task_id / status / output / next_action），不落库是"生成草稿、人工确认后发送"的设计，问题在于缺后续发送端点（见 A6/B10）。</li>
+    <li><strong>草稿箱有数据</strong>：前端 folder key 是 <code>drafts</code>，此前用 <code>draft</code> 查到 0 是查询串写错。</li>
+    <li><strong>几处 422 是参数不合法</strong>：<code>max_chars</code> 需 ≥500；<code>status</code> 仅 unread/read/archived；<code>source</code> 仅 demo/upload/system。均非功能故障。</li>
+    <li><strong>GET /integration 的 307</strong>：跳转到 <code>/integration/</code>，vite proxy 已专门处理，不影响使用。</li>
+  </ul>
+</div>
+
+<div class="note">
+  <strong>本次核查的边界：</strong>只做检查与验证，<strong>未修改任何项目文件</strong>；实测过程中产生的 3 条测试数据（测试日程 id=16、会议邀请邮件、回复草稿）已全部清理。前端 30+ 页面、后端 26 个 endpoint 模块中，重点核查了编排、工作流、邮件、日历、RAG、浏览器、PPT、派发、鉴权九条链路；考勤、协同空间、数据分析等模块未做逐接口压测。
+</div>
+
+<footer>
+  <span>AI Agent 智能自动化办公系统 · 功能完整性与流程合理性梳理</span>
+  <span>生成于 2026-12-10 · 证据基于当前运行实例（后端 8000 / 前端 5173 / 4 容器正常）</span>
+</footer>
+
+</div>
+</body>
+</html>

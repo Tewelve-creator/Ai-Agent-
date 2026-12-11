@@ -1,0 +1,175 @@
+/* 深色幻灯片画布：覆盖 Ant Design Input 默认黑字 */
+.ppt-slide-canvas .ant-input,
+.ppt-slide-canvas textarea.ant-input,
+.ppt-slide-canvas .ant-input-affix-wrapper > input.ant-input {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.ppt-slide-canvas .ant-input::placeholder,
+.ppt-slide-canvas textarea.ant-input::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.ppt-slide-canvas .ppt-slide-chip-input.ant-input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* 画布内禁止滚动条，长文本自动换行 */
+.ppt-slide-canvas,
+.ppt-slide-canvas .ppt-slide-fit-host,
+.ppt-slide-canvas .ppt-slide-fit-inner {
+  overflow: hidden !important;
+}
+
+.ppt-slide-canvas textarea.ant-input {
+  resize: none !important;
+  overflow: hidden !important;
+  word-break: break-word;
+  line-height: 1.35 !important;
+}
+
+.ppt-slide-canvas .ppt-slide-fit-host {
+  scrollbar-width: none;
+}
+
+.ppt-slide-canvas .ppt-slide-fit-host::-webkit-scrollbar {
+  display: none;
+}
+
+/* 左侧缩略图列表：固定高度内滚动 */
+/* PPT 页：禁止整页滚动，仅左侧缩略图列表滚动 */
+.ppt-page-root {
+  overflow: hidden !important;
+}
+
+.ppt-page-root .ppt-thumb-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+}
+
+.ppt-thumb-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ppt-thumb-list::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.55);
+  border-radius: 999px;
+}
+
+.ppt-thumb-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 中间编辑区：幻灯片预览自适应缩放，底部版式/图表推荐始终可见 */
+.ppt-preview-slot {
+  container-type: size;
+  container-name: ppt-preview;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ppt-preview-slot .ppt-slide-canvas--fit {
+  aspect-ratio: 16 / 9;
+  width: min(100cqw, calc(100cqh * 16 / 9));
+  height: min(100cqh, calc(100cqw * 9 / 16));
+  max-width: 100%;
+  max-height: 100%;
+  flex-shrink: 0;
+}
+
+@supports not (width: 1cqw) {
+  .ppt-preview-slot .ppt-slide-canvas--fit {
+    width: 100%;
+    max-height: 48vh;
+    height: auto;
+  }
+}
+
+/* WPS 风格全屏放映 */
+.ppt-slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  cursor: default;
+}
+
+.ppt-cover-logo {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.ppt-cover-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.ppt-toc-card {
+  border: 1px solid transparent;
+}
+
+.ppt-kpi-card {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ppt-card-grid-item {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ppt-slideshow-stage {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.55);
+}
+
+.ppt-slideshow-slide {
+  flex-shrink: 0;
+  transform-origin: center center;
+  animation: ppt-slide-fade-in 0.38s ease-out;
+}
+
+@keyframes ppt-slide-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ppt-slideshow-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+}
+
+.ppt-slideshow-hit-prev,
+.ppt-slideshow-hit-next {
+  flex: 1;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ppt-slideshow-hit-prev {
+  flex: 0 0 28%;
+}

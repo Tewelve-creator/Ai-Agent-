@@ -1,0 +1,203 @@
+/* 邮件 Agent 页面视觉微调 */
+.email-page {
+  --email-border: #e8edf5;
+  --email-muted: #8b95a8;
+  --email-text: #1f2937;
+  --email-primary: #246bfe;
+  --email-primary-soft: #eef4ff;
+  --email-bg: #f5f7fb;
+}
+
+.email-page .email-workspace {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+}
+
+.email-page .email-search.ant-input-affix-wrapper,
+.email-page .email-search.ant-input-search .ant-input-affix-wrapper {
+  border-radius: 999px !important;
+  background: #f5f7fb !important;
+  border-color: #e8edf5 !important;
+  padding-inline: 14px !important;
+}
+
+.email-page .email-search .ant-input {
+  background: transparent !important;
+}
+
+.email-page .email-filter-tab {
+  position: relative;
+  padding: 0 4px 8px;
+  margin-right: 16px;
+  font-size: 13px;
+  color: var(--email-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.email-page .email-filter-tab.is-active {
+  color: var(--email-primary);
+  font-weight: 600;
+}
+
+.email-page .email-filter-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--email-primary);
+}
+
+.email-page .email-list-item.is-active {
+  background: linear-gradient(90deg, #f3f7ff 0%, #f8faff 100%);
+  box-shadow: inset 3px 0 0 var(--email-primary);
+}
+
+.email-page .email-tool-btn.ant-btn {
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: 8px;
+  color: #64748b;
+  border-color: #e5eaf2;
+  background: #fff;
+}
+
+.email-page .email-tool-btn.ant-btn:hover {
+  color: var(--email-primary) !important;
+  border-color: #c9dbff !important;
+  background: var(--email-primary-soft) !important;
+}
+
+.email-page .email-detail-toolbar {
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--email-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.email-page .email-detail-toolbar-left,
+.email-page .email-detail-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.email-page .email-toolbar-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 6px;
+  background: #e8edf5;
+}
+
+.email-page .email-tool-icon.ant-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #64748b;
+  border: 0;
+  border-radius: 8px;
+}
+
+.email-page .email-tool-icon.ant-btn:hover {
+  color: var(--email-primary) !important;
+  background: var(--email-primary-soft) !important;
+}
+
+.email-page .email-tool-icon.ant-btn:disabled {
+  color: #cbd5e1 !important;
+  background: transparent !important;
+}
+
+.email-page .email-action-btn.ant-btn {
+  height: 36px;
+  border-radius: 10px;
+  padding-inline: 14px;
+}
+
+/* AI 操作按钮：蓝底白字 */
+.email-page .email-ai-solid-btn.ant-btn-primary {
+  background: #246bfe !important;
+  border-color: #246bfe !important;
+  color: #fff !important;
+}
+.email-page .email-ai-solid-btn.ant-btn-primary .anticon {
+  color: #fff !important;
+}
+.email-page .email-ai-solid-btn.ant-btn-primary:not(:disabled):hover {
+  background: #1a5ae6 !important;
+  border-color: #1a5ae6 !important;
+  color: #fff !important;
+}
+.email-page .email-ai-solid-btn.ant-btn-primary:disabled {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.email-page .email-ai-card {
+  border: 1px solid var(--email-border);
+  border-radius: 12px;
+  background: #fbfcfe;
+  padding: 12px;
+}
+
+.email-page .email-pdf-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.email-page .email-drop-overlay {
+  position: absolute;
+  inset: 8px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed #246bfe;
+  border-radius: 12px;
+  background: rgba(238, 244, 255, 0.94);
+  pointer-events: none;
+}
+
+/* 长标题：详情区最多两行，悬停看全文 */
+.email-page .email-detail-subject {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+
+.email-page .email-ai-subject {
+  color: #475569;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}

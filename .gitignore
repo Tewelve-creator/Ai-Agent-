@@ -1,0 +1,44 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+*.tsbuildinfo
+
+# Backend
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Env
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime files
+backend/storage/
+backend/generated/
+backend/email_dev.db
+backend/*.db
+*.log
+
+# Deployment secrets and generated releases
+*.pem
+*.key
+id_ed25519*
+release.tar.gz
+release/
+.github-secrets/
+playwright-report/
+test-results/
+frontend/.vite-temp/

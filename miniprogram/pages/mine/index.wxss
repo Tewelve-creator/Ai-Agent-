@@ -1,0 +1,116 @@
+.page { padding-bottom: 48rpx; }
+
+.profile {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+.avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 32rpx;
+  color: #fff;
+  flex-shrink: 0;
+}
+.avatar.boss { background: linear-gradient(145deg, #7a3e1d, #b06a3c); }
+.avatar.staff { background: linear-gradient(145deg, #0f6a5a, #2a9d8f); }
+.profile-main { min-width: 0; flex: 1; }
+.name { font-size: 34rpx; font-weight: 800; }
+.tiny { font-size: 20rpx; word-break: break-all; margin-top: 4rpx; }
+
+.tip-line { margin-bottom: 16rpx; display: block; }
+.tip-line.mt { margin-top: 16rpx; }
+.owner-id {
+  margin-top: 8rpx;
+  padding: 14rpx 16rpx;
+  background: #f7f2ec;
+  border-radius: 12rpx;
+  font-size: 20rpx;
+  word-break: break-all;
+  color: #5c4f43;
+  font-family: ui-monospace, monospace;
+}
+
+.account {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  padding: 22rpx 18rpx;
+  border-radius: 16rpx;
+  background: #f7f2ec;
+  margin-bottom: 12rpx;
+  border: 2rpx solid transparent;
+}
+.account.on {
+  background: #fff8f0;
+  border-color: rgba(122, 62, 29, 0.35);
+}
+.account-name { font-weight: 800; margin-bottom: 4rpx; }
+.account-right { flex-shrink: 0; }
+.badge {
+  font-size: 20rpx;
+  font-weight: 800;
+  color: #7a3e1d;
+  background: #f0e4d8;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.owner-id {
+  margin-top: 8rpx;
+  padding: 14rpx 16rpx;
+  border-radius: 12rpx;
+  background: #f7f2ec;
+  font-size: 22rpx;
+  word-break: break-all;
+  color: #5c2e14;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.row-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22rpx 0;
+  border-bottom: 1px solid rgba(26, 21, 35, 0.06);
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1a1523;
+}
+.row-link:last-child {
+  border-bottom: 0;
+}
+
+.demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+.demo-caret {
+  flex-shrink: 0;
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #7a3e1d;
+  padding-top: 4rpx;
+}
+.demo-block {
+  margin-top: 22rpx;
+  padding-top: 18rpx;
+  border-top: 1px dashed rgba(26, 21, 35, 0.1);
+}
+.demo-label {
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #1a1523;
+  margin-bottom: 6rpx;
+}
+
+.mt { margin-top: 8rpx; }
+button { margin: 0; }

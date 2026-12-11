@@ -1,0 +1,15 @@
+.page { padding-bottom: 40rpx; }
+.banner {
+  margin-top: 16rpx;
+  padding: 12rpx 16rpx;
+  background: #fff4e5;
+  color: #9a5b00;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+.banner.ok {
+  background: #e8f6ee;
+  color: #1f6b3a;
+}
+.mt { margin-top: 16rpx; }
+button { margin: 0; }

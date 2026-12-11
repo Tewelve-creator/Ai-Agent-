@@ -1,0 +1,14 @@
+<view class="page" wx:if="{{item}}">
+  <view class="card">
+    <view class="section-title">{{item.subject || '（无主题）'}}</view>
+    <view class="muted">发件人：{{item.sender || '-'}}</view>
+    <view class="muted">收件人：{{item.recipients || '-'}}</view>
+  </view>
+  <view class="card body">
+    <text>{{item.body || '（无正文）'}}</text>
+  </view>
+  <view class="card" wx:if="{{isReview}}">
+    <view class="muted">检测到工作流待审标记，请到「待审」Tab 通过/驳回。</view>
+    <button class="btn-primary mt" bindtap="goReview">去待审</button>
+  </view>
+</view>
