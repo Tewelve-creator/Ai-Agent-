@@ -42,3 +42,9 @@ release/
 playwright-report/
 test-results/
 frontend/.vite-temp/
+DELIVERY_MANIFEST.json
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-*
