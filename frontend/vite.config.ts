@@ -3,6 +3,9 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import basicSsl from "@vitejs/plugin-basic-ssl";
 
+// 本项目未安装 @types/node，这里声明构建期仅用到的 Node 全局
+declare const process: { cwd(): string };
+
 // 同学联调：发起方启动后端后，加入方在 frontend 目录：
 //   set VITE_API_PROXY_TARGET=http://发起方局域网IP:8000
 //   npm run dev
@@ -27,9 +30,9 @@ export default defineConfig(({ mode }) => {
           timeout: 300_000,
           proxyTimeout: 300_000,
           // 防止后端 307 Location 写成绝对地址，浏览器跨源跟随后丢鉴权头
-          configure: (proxy) => {
+          configure: (proxy: any) => {
             // 浏览器 AbortController 取消 SSE 时，立即断开上游，避免后端继续生图/推理
-            proxy.on("proxyReq", (proxyReq, req) => {
+            proxy.on("proxyReq", (proxyReq: any, req: any) => {
               req.on("close", () => {
                 if (!req.complete) {
                   try {
@@ -40,7 +43,7 @@ export default defineConfig(({ mode }) => {
                 }
               });
             });
-            proxy.on("proxyRes", (proxyRes) => {
+            proxy.on("proxyRes", (proxyRes: any) => {
               const loc = proxyRes.headers["location"];
               if (typeof loc !== "string") return;
               try {

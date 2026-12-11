@@ -2669,11 +2669,11 @@ export default function PPTPage() {
             </div>
           </div>
 
-          <div className="ppt-preview-slot flex-1 min-h-0 w-full max-w-[920px] mx-auto">
+          <div className="ppt-preview-slot flex-1 min-h-0 w-full">
             {renderSlideStage(true, "ppt-slide-canvas--fit w-full rounded-none shadow-lg")}
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3 max-w-[920px] mx-auto shrink-0">
+          <div className="mt-3 grid grid-cols-2 gap-3 w-full shrink-0">
             <div className="bg-white rounded-xl border border-[#e8eef7] p-3">
               <div className="text-sm font-medium mb-2">智能版式推荐</div>
               <div className="flex gap-2 overflow-x-auto">

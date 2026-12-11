@@ -49,6 +49,7 @@ import {
   UploadOutlined
 } from "@ant-design/icons";
 import ReactECharts from "echarts-for-react";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import Sharing from "./Sharing";
 import type {
   Citation,
@@ -515,32 +516,29 @@ export default function RagPage() {
   }, [docFilterIds, searchMode, searchParams, selectedKbId, topK, message]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-end justify-between" data-coach="rag-page-title">
-        <div>
-          <Typography.Title level={3} className="!mb-1">
-            AI 知识库 (RAG)
-          </Typography.Title>
-          <Typography.Text type="secondary">
-            周生栋 · Hybrid Search · 引用溯源 · DeepSeek 总结 · 文档分块管理
-          </Typography.Text>
-        </div>
-        <Space>
-          <Tag color={stats?.llm_enabled ? "green" : "default"}>
-            {stats?.llm_enabled ? `LLM · ${stats.llm_model}` : "LLM 未配置"}
-          </Tag>
-          <Tag color={stats?.embedding_semantic_enabled ? "blue" : "gold"}>
-            {stats?.embedding_backend === "local_model"
-              ? `本地语义向量 · ${(stats.embedding_model || "").split("/").pop()}`
-              : stats?.embedding_backend === "api"
-                ? `API 语义向量 · ${stats.embedding_model}`
-                : "本地轻量向量"}
-          </Tag>
-          <Button icon={<ReloadOutlined />} onClick={refreshAll}>
-            刷新
-          </Button>
-        </Space>
-      </div>
+    <PageShell>
+      <PageHeader
+        title="AI 知识库 (RAG)"
+        subtitle="Hybrid Search · 引用溯源 · DeepSeek 总结 · 文档分块管理"
+        extra={
+          <Space wrap>
+            <Tag color={stats?.llm_enabled ? "green" : "default"}>
+              {stats?.llm_enabled ? `LLM · ${stats.llm_model}` : "LLM 未配置"}
+            </Tag>
+            <Tag color={stats?.embedding_semantic_enabled ? "blue" : "gold"}>
+              {stats?.embedding_backend === "local_model"
+                ? `本地语义向量 · ${(stats.embedding_model || "").split("/").pop()}`
+                : stats?.embedding_backend === "api"
+                  ? `API 语义向量 · ${stats.embedding_model}`
+                  : "本地轻量向量"}
+            </Tag>
+            <Button icon={<ReloadOutlined />} onClick={refreshAll}>
+              刷新
+            </Button>
+          </Space>
+        }
+      />
+      <PageBody>
 
       <Row gutter={[16, 16]}>
         {[
@@ -1210,6 +1208,7 @@ export default function RagPage() {
           </div>
         )}
       </Drawer>
-    </div>
+      </PageBody>
+    </PageShell>
   );
 }

@@ -444,7 +444,7 @@ export default function EmailPage() {
       <div className="px-5 pt-3.5 pb-2.5 flex items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-[22px] font-semibold text-slate-800 m-0 tracking-tight">
+            <h1 className="text-[20px] font-semibold text-slate-800 m-0 tracking-tight">
               邮件 Agent
             </h1>
             <Tag className="!m-0 !rounded-full !border-0 !bg-[#eef4ff] !text-[#246BFE] !px-2.5 !text-[11px] !font-semibold">

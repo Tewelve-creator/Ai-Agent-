@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import {
   App as AntdApp,
   Avatar,
@@ -64,15 +65,11 @@ export default function ProfilePage() {
   });
 
   return (
-    <Space direction="vertical" size={16} style={{ width: "100%" }}>
-      <div>
-        <Title level={3} style={{ marginBottom: 4 }}>
-          个人中心
-        </Title>
-        <Text type="secondary">账号信息与个人偏好</Text>
-      </div>
+    <PageShell>
+      <PageHeader title="个人中心" subtitle="账号信息与个人偏好" />
 
-      <Card size="small" title="账号信息">
+      <PageBody>
+      <Card size="small" title="账号信息" className="flex-1">
         <div className="flex flex-wrap items-center gap-4 mb-4">
           <Avatar size={64} icon={<UserOutlined />} className="!bg-[#2457E6]" />
           <div>
@@ -164,6 +161,7 @@ export default function ProfilePage() {
           </Button>
         </Form>
       </Card>
-    </Space>
+      </PageBody>
+    </PageShell>
   );
 }

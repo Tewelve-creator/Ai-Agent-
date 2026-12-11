@@ -620,7 +620,7 @@ export default function OAPage() {
       <div className="flex-1 min-w-0 flex flex-col px-5 pt-3.5 pb-3 overflow-hidden">
         <div className="shrink-0 flex items-center justify-between mb-2">
           <div>
-            <h1 className="text-[22px] font-semibold text-slate-800 m-0">OA 办公管理</h1>
+            <h1 className="text-[20px] font-semibold text-slate-800 m-0">OA 办公管理</h1>
             <p className="text-[13px] text-slate-500 mt-1 mb-0">
               {user?.roleLabel ? `${user.roleLabel} · ` : ""}
               {roleHint}

@@ -37,6 +37,7 @@ import {
   uploadExcel
 } from "../../services/excel";
 import { useExcelStore } from "../../stores/excel";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 
 const { Dragger } = Upload;
 const { TextArea } = Input;
@@ -236,25 +237,22 @@ export default function ExcelPage() {
   const hasChartValues = chartSeries.some((s) => s.data.some((v) => v !== null && v !== undefined));
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <Typography.Title level={2} className="!mb-1">
-            Excel Agent
-          </Typography.Title>
-          <Typography.Paragraph type="secondary" className="!mb-0">
-            可用自然语言生成表格，或上传现有 Excel 做统计与图表分析
-          </Typography.Paragraph>
-        </div>
-        <Segmented
-          value={entryMode}
-          onChange={(v) => setEntryMode(v as "generate" | "upload")}
-          options={[
-            { label: "AI 生成表格", value: "generate" },
-            { label: "上传文件", value: "upload" }
-          ]}
-        />
-      </div>
+    <PageShell>
+      <PageHeader
+        title="Excel Agent"
+        subtitle="可用自然语言生成表格，或上传现有 Excel 做统计与图表分析"
+        extra={
+          <Segmented
+            value={entryMode}
+            onChange={(v) => setEntryMode(v as "generate" | "upload")}
+            options={[
+              { label: "AI 生成表格", value: "generate" },
+              { label: "上传文件", value: "upload" }
+            ]}
+          />
+        }
+      />
+      <PageBody>
 
       {entryMode === "generate" ? (
         <Card title="AI 生成表格" className="!rounded-xl">
@@ -528,6 +526,7 @@ export default function ExcelPage() {
           </Card>
         </>
       )}
-    </div>
+      </PageBody>
+    </PageShell>
   );
 }

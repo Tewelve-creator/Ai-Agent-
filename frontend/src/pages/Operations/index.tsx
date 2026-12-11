@@ -2,6 +2,7 @@ import {
   AuditOutlined, BellOutlined, DatabaseOutlined, DeploymentUnitOutlined,
   FileDoneOutlined, FileExcelOutlined, FundOutlined, InboxOutlined, SafetyCertificateOutlined, ThunderboltOutlined,
 } from "@ant-design/icons";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import { Alert, Button, Card, Checkbox, Input, List, Modal, Select, Statistic, Tag, Upload, message } from "antd";
 import type { UploadFile } from "antd";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -137,12 +138,17 @@ export default function OperationsPage() {
     finally { setRestoring(false); }
   };
 
-  return <div className="max-w-6xl mx-auto pb-10">
-    <section className="rounded-3xl bg-gradient-to-br from-[#0b1e45] via-[#163f91] to-[#0a7a8c] p-7 md:p-10 text-white shadow-xl">
-      <Tag color={loading ? "processing" : ok ? "success" : "error"} className="!m-0 !border-0">{loading ? "正在检查服务" : ok ? "系统运行正常" : "需要处理"}</Tag>
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-5"><div><h1 className="m-0 text-3xl md:text-4xl">运营与治理中心</h1><p className="mb-0 mt-3 max-w-2xl text-blue-100">系统状态、备份恢复和跨模块待办，都在这里集中处理。</p></div><Button onClick={() => void loadHealth()} loading={loading}>重新检查</Button></div>
-    </section>
-    <div className="mt-6 grid gap-4 md:grid-cols-3">
+  return <PageShell>
+    <PageHeader
+      title="运营与治理中心"
+      subtitle="系统状态、备份恢复和跨模块待办，都在这里集中处理"
+      extra={<>
+        <Tag color={loading ? "processing" : ok ? "success" : "error"} className="!m-0 !border-0">{loading ? "正在检查服务" : ok ? "系统运行正常" : "需要处理"}</Tag>
+        <Button onClick={() => void loadHealth()} loading={loading}>重新检查</Button>
+      </>}
+    />
+    <PageBody>
+    <div className="grid gap-4 md:grid-cols-3 shrink-0">
       <Card><Statistic title="应用服务" value={healthValue(applicationReady)} valueStyle={{ color: healthColor(applicationReady) }} /></Card>
       <Card><Statistic title="数据库" value={healthValue(databaseReady)} valueStyle={{ color: healthColor(databaseReady) }} /></Card>
       <Card><Statistic title="待处理事项" value={todoLoading ? "加载中" : todos.length} suffix={todoLoading ? "" : "项"} /></Card>
@@ -167,5 +173,6 @@ export default function OperationsPage() {
     </div>
     <section className="mt-7"><div className="mb-4"><div className="text-xs font-bold tracking-widest text-[#246bfe]">管理工作台</div><h2 className="m-0 mt-1 text-2xl">从一个入口治理整个系统</h2></div><div className="grid gap-4 md:grid-cols-2">{MODULES.map(([title, desc, path, Icon]) => <Card key={title} hoverable onClick={() => navigate(path)} className="!rounded-2xl"><div className="flex items-start gap-4"><div className="rounded-xl bg-[#edf3ff] p-3 text-xl text-[#246bfe]"><Icon /></div><div><h3 className="m-0 text-base">{title}</h3><p className="mb-0 mt-2 text-sm leading-6 text-slate-500">{desc}</p><span className="mt-3 inline-block text-sm font-semibold text-[#246bfe]">进入管理 →</span></div></div></Card>)}</div></section>
     <Modal title="导入并恢复本地备份" open={restoreOpen} onCancel={() => setRestoreOpen(false)} onOk={() => void restoreBackup()} okText="确认恢复" okButtonProps={{ disabled: !restoreFile || !restoreConfirmed, loading: restoring }}><Alert type="warning" showIcon className="mb-4" message="恢复会覆盖当前本地数据" description="系统会先自动保存一份恢复前快照。仅支持开发环境 SQLite 备份。" /><Upload beforeUpload={(file) => { setRestoreFile(file); return false; }} maxCount={1} accept=".db,.sqlite,.sqlite3" onRemove={() => { setRestoreFile(null); return true; }}><Button>选择备份文件</Button></Upload><Checkbox className="mt-4" checked={restoreConfirmed} onChange={(event) => setRestoreConfirmed(event.target.checked)}>我已确认：该操作会覆盖当前本地数据</Checkbox></Modal>
-  </div>;
+    </PageBody>
+  </PageShell>;
 }

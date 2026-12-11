@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import {
   App as AntdApp,
   Badge,
@@ -135,29 +136,26 @@ export default function IntegrationPage() {
   ];
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <Typography.Title level={2} className="!mb-1">
-            系统集成
-          </Typography.Title>
-          <Typography.Paragraph type="secondary" className="!mb-0">
-            查看平台基础设施与 AI 能力的连接状态，支持一键健康检测与配置指引
-          </Typography.Paragraph>
-        </div>
-        <Space wrap>
-          <Button
-            loading={testAllMut.isPending}
-            onClick={() => testAllMut.mutate()}
-          >
-            全部检测
-          </Button>
-          <Button icon={<ReloadOutlined />} loading={isFetching} onClick={() => refetch()}>
-            刷新
-          </Button>
-        </Space>
-      </div>
+    <PageShell>
+      <PageHeader
+        title="系统集成"
+        subtitle="查看平台基础设施与 AI 能力的连接状态，支持一键健康检测与配置指引"
+        extra={
+          <>
+            <Button
+              loading={testAllMut.isPending}
+              onClick={() => testAllMut.mutate()}
+            >
+              全部检测
+            </Button>
+            <Button icon={<ReloadOutlined />} loading={isFetching} onClick={() => refetch()}>
+              刷新
+            </Button>
+          </>
+        }
+      />
 
+      <PageBody>
       <Row gutter={[16, 16]}>
         <Col xs={12} md={6}>
           <Card className="!rounded-xl !border-[#e8eef7] shadow-sm">
@@ -295,6 +293,7 @@ export default function IntegrationPage() {
           </div>
         ) : null}
       </Drawer>
-    </div>
+      </PageBody>
+    </PageShell>
   );
 }

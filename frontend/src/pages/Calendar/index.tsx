@@ -945,7 +945,7 @@ export default function CalendarPage() {
       )}
       <div className="flex items-start justify-between gap-3 mb-4 flex-wrap">
         <div>
-          <h1 className="text-[22px] font-semibold text-slate-800 m-0 tracking-tight">日程管理</h1>
+          <h1 className="text-[20px] font-semibold text-slate-800 m-0 tracking-tight">日程管理</h1>
           <p className="text-[13px] text-slate-500 mt-1 mb-0">高效管理时间，智能安排每一天</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">

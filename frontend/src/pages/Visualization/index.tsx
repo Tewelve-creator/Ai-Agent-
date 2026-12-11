@@ -20,6 +20,7 @@ import {
 } from "antd";
 import { DeleteOutlined, PlusOutlined, ReloadOutlined, SaveOutlined } from "@ant-design/icons";
 import ReactECharts from "echarts-for-react";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import {
   createDashboard,
   deleteDashboard,
@@ -175,17 +176,12 @@ export default function VisualizationPage() {
   }, [data?.browser_stats]);
 
   return (
-    <div className="max-w-[1400px] mx-auto space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <Typography.Title level={2} className="!mb-1">
-            数据可视化
-          </Typography.Title>
-          <Typography.Paragraph type="secondary" className="!mb-0">
-            跨模块运营看板，支持时间范围切换、图表类型切换与看板保存
-          </Typography.Paragraph>
-        </div>
-        <Space data-coach="viz-controls" wrap>
+    <PageShell>
+      <PageHeader
+        title="数据可视化"
+        subtitle="跨模块运营看板，支持时间范围切换、图表类型切换与看板保存"
+        extra={
+          <Space data-coach="viz-controls" wrap>
           <Select
             value={days}
             onChange={setDays}
@@ -202,9 +198,11 @@ export default function VisualizationPage() {
           <Button icon={<ReloadOutlined />} loading={isFetching} onClick={() => refetch()}>
             刷新
           </Button>
-        </Space>
-      </div>
+          </Space>
+        }
+      />
 
+      <PageBody>
       <Row gutter={[16, 16]}>
         {(data?.kpis ?? Array.from({ length: 6 })).map((kpi, idx) => (
           <Col xs={12} md={8} lg={4} key={kpi?.key ?? idx}>
@@ -289,7 +287,7 @@ export default function VisualizationPage() {
         )}
       </Card>
 
-      <Card data-coach="viz-dashboards" title="我的看板" className="!rounded-xl !border-[#e8eef7] shadow-sm">
+      <Card data-coach="viz-dashboards" title="我的看板" className="!rounded-xl !border-[#e8eef7] shadow-sm flex-1">
         {(dashboardsQuery.data ?? []).length === 0 ? (
           <Empty description="暂无保存的看板，点击「保存看板」创建" />
         ) : (
@@ -314,6 +312,7 @@ export default function VisualizationPage() {
           </Row>
         )}
       </Card>
+      </PageBody>
 
       <Modal
         title="保存看板"
@@ -330,6 +329,6 @@ export default function VisualizationPage() {
           maxLength={80}
         />
       </Modal>
-    </div>
+    </PageShell>
   );
 }

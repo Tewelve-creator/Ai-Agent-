@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import { useNavigate } from "react-router-dom";
 import {
   ApartmentOutlined,
@@ -289,36 +290,34 @@ export default function HomePage() {
   const pagedTasks = recentActivities.slice((taskPage - 1) * pageSize, taskPage * pageSize);
 
   return (
-    <div className="home-page pb-3 space-y-6 max-w-[1440px] mx-auto">
-      {/* ── 顶部问候 + 搜索 ── */}
-      <section className="home-command-panel">
-        <div className="home-command-main flex items-center justify-between">
-          <div>
-            <div className="home-eyebrow">ENTERPRISE COMMAND CENTER</div>
-            <Typography.Title level={2} className="!mb-1 !mt-2 !text-white !tracking-[-0.02em]">
-              智能办公工作台
-            </Typography.Title>
-            <Typography.Paragraph className="!mb-0 !text-slate-400">
-              {user?.name ? `${user.name}，` : ""}从邮件与待办入手，让智能处理与协同结果落到日常工作
-            </Typography.Paragraph>
-          </div>
-          <div className="flex-1 max-w-2xl ml-10">
+    <PageShell>
+      <PageHeader
+        title="智能办公工作台"
+        subtitle={`${user?.name ? `${user.name}，` : ""}从邮件与待办入手，让智能处理与协同结果落到日常工作`}
+        extra={
+          <>
             <Input
-              size="large"
-              prefix={<SearchOutlined className="text-slate-500" />}
+              style={{ width: 280 }}
+              prefix={<SearchOutlined className="text-slate-400" />}
               placeholder="今天需要 AI 帮你完成什么？"
               value={prompt}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPrompt(e.target.value)}
               onPressEnter={goChat}
-              className="home-command-input"
               suffix={
                 <Button type="primary" className="!rounded-lg !h-9 !px-5" onClick={goChat}>
                   创建任务
                 </Button>
               }
             />
-          </div>
-        </div>
+            <Button icon={<ReloadOutlined spin={loading} />} onClick={fetchStats} disabled={loading}>
+              刷新
+            </Button>
+          </>
+        }
+      />
+
+      <PageBody>
+      <section className="shrink-0 rounded-xl border border-slate-200 bg-white px-4 py-2">
         <div className="home-quick-actions flex flex-wrap gap-2">
           {[
             { label: "写文档", icon: <FileTextOutlined />, path: `/assistant?q=${encodeURIComponent("请帮我写一份完整周报")}` },
@@ -594,6 +593,7 @@ export default function HomePage() {
           <span className="text-[#172033]">{new Date().toLocaleString("zh-CN", { timeZone: "Asia/Shanghai" })}</span>
         </div>
       </div>
-    </div>
+      </PageBody>
+    </PageShell>
   );
 }

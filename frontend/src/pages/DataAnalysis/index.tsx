@@ -28,6 +28,7 @@ import { cleanData, generateInsight, nlQuery, trendAnalysis } from "../../servic
 import type { NlQueryResult } from "../../services/data";
 import { fetchStats, uploadExcel } from "../../services/excel";
 import { useExcelStore } from "../../stores/excel";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 
 const { Dragger } = Upload;
 
@@ -161,11 +162,12 @@ export default function DataAnalysisPage() {
   });
 
   return (
-    <div className="space-y-4">
-      <Typography.Title level={2} className="!mb-2">数据分析</Typography.Title>
-      <Typography.Paragraph type="secondary" className="!mb-0">
-        基于已上传的 Excel，进行数据清洗、趋势分析（环比/同比）、自然语言查询与 AI 洞察报告。
-      </Typography.Paragraph>
+    <PageShell>
+      <PageHeader
+        title="数据分析"
+        subtitle="基于已上传的 Excel，进行数据清洗、趋势分析（环比/同比）、自然语言查询与 AI 洞察报告。"
+      />
+      <PageBody>
       <Alert
         type="info"
         showIcon
@@ -521,7 +523,8 @@ export default function DataAnalysisPage() {
           <Empty description="请先上传 Excel 文件后使用数据分析功能" />
         </Card>
       )}
-    </div>
+      </PageBody>
+    </PageShell>
   );
 }
 

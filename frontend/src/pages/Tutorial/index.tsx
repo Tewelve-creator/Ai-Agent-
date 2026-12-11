@@ -1,4 +1,5 @@
 import { CheckCircleFilled, CompassOutlined, PlayCircleOutlined } from "@ant-design/icons";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import { Button, Card, Empty, Modal, Progress, Tag } from "antd";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -206,32 +207,22 @@ export default function TutorialPage() {
   if (!user) return <Empty description="登录后即可查看你的专属教程" />;
 
   return (
-    <div className="max-w-6xl mx-auto pb-10">
-      <section className="rounded-3xl overflow-hidden bg-[#102247] text-white shadow-[0_18px_50px_rgba(16,34,71,.18)]">
-        <div className="p-7 md:p-10 bg-[radial-gradient(circle_at_92%_12%,rgba(38,184,199,.45),transparent_25rem),linear-gradient(135deg,#102247,#1e4fb8)]">
-          <div className="flex flex-wrap items-center gap-2 mb-5">
+    <PageShell>
+      <PageHeader
+        title="从第一天开始用好 AIOFFICE"
+        subtitle="这里只展示你当前角色真正可以使用的功能，不需要一次记住全部系统"
+        extra={
+          <>
             <Tag color="cyan" className="!m-0 !border-0">角色专属学习中心</Tag>
-            <Tag className="!m-0 !border-white/20 !bg-white/10 !text-white">{user.roleLabel}</Tag>
-          </div>
-          <div className="grid lg:grid-cols-[1fr_300px] gap-8 items-end">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 shrink-0 rounded-2xl bg-white/15 flex items-center justify-center text-2xl"><CompassOutlined /></div>
-              <div>
-                <h1 className="m-0 text-3xl md:text-4xl tracking-tight">从第一天开始用好 AIOFFICE</h1>
-                <p className="mt-2 mb-0 text-blue-100">这里只展示你当前角色真正可以使用的功能，不需要一次记住全部系统。</p>
-              </div>
-            </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 px-5 py-4">
-              <div className="text-xs text-blue-100 mb-2">你的学习路线</div>
-              <div className="text-3xl font-semibold">{steps.length} <span className="text-base font-normal">个功能场景</span></div>
-              <div className="mt-3"><Progress percent={progressPercent} showInfo={false} strokeColor="#63e6e2" trailColor="rgba(255,255,255,.18)" /></div>
-              <div className="mt-2 text-xs text-blue-100">已验证 {completedCount} / {steps.length} 项，本机自动保存进度</div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <Tag className="!m-0">{user.roleLabel}</Tag>
+            <span className="text-xs text-slate-500">共 {steps.length} 个功能场景 · 已验证 {completedCount}/{steps.length}</span>
+            <div className="w-40"><Progress percent={progressPercent} showInfo={false} /></div>
+          </>
+        }
+      />
 
-      <section className="mt-6">
+      <PageBody>
+      <section>
           <div className="flex items-end justify-between gap-4 mb-4"><div><div className="text-xs tracking-[.14em] font-semibold text-[#246bfe]">按顺序练习</div><h2 className="text-2xl text-slate-900 m-0 mt-1">你的功能上手清单</h2></div><span className="text-xs text-slate-500">每项均有完成标准，可随时继续</span></div>
           <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
             {steps.map((step, index) => (
@@ -279,6 +270,7 @@ export default function TutorialPage() {
           </div>
         )}
       </Modal>
-    </div>
+      </PageBody>
+    </PageShell>
   );
 }

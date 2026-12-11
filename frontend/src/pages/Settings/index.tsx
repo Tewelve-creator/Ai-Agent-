@@ -1,4 +1,5 @@
 import { useCoachView } from "../../components/Layout/useCoachView";
+import { PageBody, PageHeader, PageShell } from "../../components/Layout/PageShell";
 import { ReloadOutlined, SaveOutlined, UserSwitchOutlined } from "@ant-design/icons";
 import {
   fetchSystemSettings,
@@ -647,22 +648,22 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div className="max-w-[1100px] mx-auto space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <Typography.Title level={2} className="!mb-1">
-            系统设置
-          </Typography.Title>
-          <Typography.Paragraph type="secondary" className="!mb-0">
-            用户偏好即时生效；系统凭据需在 `.env` 配置后重载
-          </Typography.Paragraph>
-        </div>
-        <Button icon={<ReloadOutlined />} loading={reloadMut.isPending} onClick={() => reloadMut.mutate()}>
-          重载配置
-        </Button>
-      </div>
+    <PageShell>
+      <PageHeader
+        title="系统设置"
+        subtitle="用户偏好即时生效；系统凭据需在 .env 配置后重载"
+        extra={
+          <Button icon={<ReloadOutlined />} loading={reloadMut.isPending} onClick={() => reloadMut.mutate()}>
+            重载配置
+          </Button>
+        }
+      />
 
-      <Tabs activeKey={coachTab} onChange={setCoachTab} items={tabItems} />
-    </div>
+      <PageBody className="settings-body">
+        <div className="flex-1 min-h-0 rounded-xl border border-slate-200 bg-white px-4 py-3 overflow-auto">
+          <Tabs activeKey={coachTab} onChange={setCoachTab} items={tabItems} />
+        </div>
+      </PageBody>
+    </PageShell>
   );
 }

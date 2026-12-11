@@ -4366,3 +4366,30 @@ body.theme-dark .text-slate-700 {
   color: #94a3b8;
   font-size: 11px;
 }
+
+/* PageShell: 统一业务页骨架 —— 全宽 + 纵向撑满 */
+.app-content > .page-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.page-shell.page-shell {
+  min-height: 100%;
+}
+.page-body.page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.page-body > * {
+  min-width: 0;
+  min-height: 0;
+}
+/* 最后一块卡片吸收剩余高度，避免内容偏少时底部留白 */
+.page-body > :last-child {
+  flex: 1 1 auto;
+}
+.page-shell .page-card {
+  width: 100%;
+  max-width: none;
+}
