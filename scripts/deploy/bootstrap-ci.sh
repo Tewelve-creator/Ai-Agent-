@@ -11,6 +11,8 @@ test -x /opt/ai-agent-tools/uv
 test -d "$base/backend/storage"
 test -x "$base/.venv/bin/python"
 install -d -m 700 /opt/ai-agent-deploy/cicd /root/.ssh
+install -d -m 755 /usr/local/lib/ai-agent
+install -m 700 "$source_dir/server-configure-sms.py" /usr/local/lib/ai-agent/ci-configure-sms.py
 install -m 700 "$source_dir/server-deploy.sh" /usr/local/sbin/ai-agent-ci-deploy
 install -d -m 755 "$base/releases"
 if [[ ! -L "$base/current" ]]; then

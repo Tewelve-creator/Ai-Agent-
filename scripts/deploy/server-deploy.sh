@@ -2,6 +2,9 @@
 # Installed root-owned by bootstrap-ci.sh; stdin is a release archive.
 set -Eeuo pipefail
 umask 027
+if [[ "${SSH_ORIGINAL_COMMAND:-}" == configure-sms ]]; then
+    exec /opt/ai-agent/current/.venv/bin/python /usr/local/lib/ai-agent/ci-configure-sms.py
+fi
 [[ "${SSH_ORIGINAL_COMMAND:-}" =~ ^deploy[[:space:]]([a-f0-9]{40})$ ]] || { echo "Expected: deploy COMMIT_SHA" >&2; exit 64; }
 sha="${BASH_REMATCH[1]}"
 exec 9>/var/lock/ai-agent-ci.lock

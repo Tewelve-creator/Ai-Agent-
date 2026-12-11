@@ -15,6 +15,9 @@ _inflight: dict[str, int] = defaultdict(int)
 
 # owner_id + route -> (max_calls, window_seconds)
 LIMITS: dict[str, tuple[int, int]] = {
+    "auth:send-code:ip": (6, 60),
+    "auth:send-code:phone": (5, 3600),
+    "auth:send-code:global": (100, 3600),
     "auth:ticket": (20, 60),
     "auth:refresh": (30, 60),
     "auth:session": (30, 60),

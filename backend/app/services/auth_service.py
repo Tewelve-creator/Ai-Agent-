@@ -154,6 +154,8 @@ def _delete_code(addr: str) -> None:
 
 def _should_echo_code() -> bool:
     settings = get_settings()
+    if (settings.app_env or "").strip().lower() == "production":
+        return False
     if get_effective_feature("auth_demo_echo_code", settings.auth_demo_echo_code):
         return True
     # 本地开发未配短信时自动演示回显，避免被 Redis 功能开关误关后无法登录
@@ -267,6 +269,8 @@ async def send_login_code(phone: str) -> SendCodeData:
 
     missing = aliyun_sms.missing_aliyun_sms_settings()
     if not echo:
+        if (get_settings().app_env or "").strip().lower() == "production":
+            raise ValueError("短信服务暂未就绪，请稍后重试或联系管理员")
         hint = "、".join(missing) if missing else "短信 SDK 或通道异常"
         raise ValueError(
             "短信服务不可用（" + hint + "）。本地请设置 AUTH_DEMO_ECHO_CODE=true"

@@ -76,7 +76,7 @@ jobs:
         working-directory: backend
         run: |
           ../.venv/bin/python -m compileall -q app
-          ../.venv/bin/python -m pytest -q tests/test_production_deployment.py tests/test_ticket_revocation_security.py tests/test_login_role_bootstrap.py
+          ../.venv/bin/python -m pytest -q tests/test_production_deployment.py tests/test_ticket_revocation_security.py tests/test_login_role_bootstrap.py tests/test_public_sms.py tests/test_sms_configuration.py
       - name: Verify fresh database migrations
         working-directory: backend
         run: |
@@ -85,8 +85,8 @@ jobs:
           ../.venv/bin/python scripts/check_schema.py
       - name: Validate deployment scripts
         run: |
-          bash -n scripts/deploy/server-deploy.sh scripts/deploy/bootstrap-ci.sh
-          shellcheck scripts/deploy/server-deploy.sh scripts/deploy/bootstrap-ci.sh
+          bash -n scripts/deploy/server-deploy.sh scripts/deploy/bootstrap-ci.sh scripts/deploy/install-sms-receiver.sh
+          shellcheck scripts/deploy/server-deploy.sh scripts/deploy/bootstrap-ci.sh scripts/deploy/install-sms-receiver.sh
 
   deploy:
     needs: [frontend, backend]

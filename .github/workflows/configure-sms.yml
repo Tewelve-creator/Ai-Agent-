@@ -1,0 +1,50 @@
+name: Configure production SMS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: ai-agent-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: http://23.141.172.178
+    steps:
+      - name: Install deployment credentials
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SSH_PRIVATE_KEY"
+          test -n "$SSH_KNOWN_HOSTS"
+          install -d -m 700 ~/.ssh
+          printf '%s' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          echo >> ~/.ssh/id_ed25519
+          printf '%s' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          echo >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Apply SMS settings and verify health
+        env:
+          SMS_SETTINGS_JSON: ${{ secrets.SMS_SETTINGS_JSON }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST || '23.141.172.178' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SMS_SETTINGS_JSON" || { echo 'Missing SMS_SETTINGS_JSON'; exit 1; }
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9.-]+$ ]] || exit 1
+          printf '%s' "$SMS_SETTINGS_JSON" | ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o ServerAliveInterval=20 "root@$DEPLOY_HOST" configure-sms
+          curl --fail --retry 5 --retry-delay 3 "http://$DEPLOY_HOST/api/v1/health"
+          echo 'Production SMS settings applied; application ready.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove runner credentials
+        if: always()
+        run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts

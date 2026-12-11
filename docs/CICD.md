@@ -67,3 +67,11 @@ git push origin main
 不需要每次生成 SSH 密钥；长期 CI 密钥保存在 GitHub Secrets，服务器只保留受限公钥。
 服务器环境参数仍在 /opt/ai-agent/.env；修改本地 .env 不会自动上传或改变生产配置。
 原有用户名账号仍可在登录页使用；手机号账号也继续使用原手机号和密码。
+
+## 公网短信注册
+
+生产环境首次安装短信配置接收器后，在 GitHub 的 production 环境中保存 SMS_SETTINGS_JSON Secret，然后手动运行 Configure production SMS 工作流。
+JSON 必须包含 ALIYUN_ACCESS_KEY_ID、ALIYUN_ACCESS_KEY_SECRET、ALIYUN_SMS_SIGN_NAME、ALIYUN_SMS_TEMPLATE_CODE；可选参数为 ALIYUN_SMS_TEMPLATE_PARAM、ALIYUN_SMS_SCHEME_NAME、ALIYUN_SMS_ENDPOINT。
+该工作流通过现有受限 SSH 密钥，只更新允许的短信字段，并强制关闭 AUTH_DEMO_ECHO_CODE。其他生产配置保持不变，更新前备份，重启检查失败则恢复原配置。
+短信配置不放入代码、构建产物或公开日志。日常代码发布继续保留服务器 .env，短信参数变更时再单独运行配置工作流。
+生产短信验证码不会回显到网页。默认限制每 IP 每分钟 6 次、每手机号每小时 5 次、全站每小时 100 次；成功发送后同一号码还需等待 60 秒才能重发。

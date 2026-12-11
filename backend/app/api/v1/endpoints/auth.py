@@ -1,7 +1,7 @@
 """认证 API：手机号验证码登录 + 身份票据 + 角色分配（体验 RBAC）。"""
 
 from pydantic import BaseModel, Field, field_validator
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 
 from app.core.auth import get_demo_role, get_owner_id, new_owner_id, normalize_owner_id, require_perm
 from app.core.config import get_settings
@@ -33,7 +33,11 @@ router = APIRouter()
 
 
 @router.post("/send-code", response_model=ApiResponse[SendCodeData], summary="发送登录验证码")
-async def send_code(payload: SendCodeRequest):
+async def send_code(payload: SendCodeRequest, request: Request):
+    client_ip = request.client.host if request.client else "unknown"
+    check_rate_limit(client_ip, "auth:send-code:ip")
+    check_rate_limit(payload.phone, "auth:send-code:phone")
+    check_rate_limit("all", "auth:send-code:global")
     try:
         data = await send_login_code(payload.phone)
     except (ValueError, AliyunSmsError) as exc:
