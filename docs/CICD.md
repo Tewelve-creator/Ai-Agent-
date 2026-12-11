@@ -50,3 +50,20 @@ curl -fsS http://127.0.0.1:8000/api/v1/health
 备份目录 /var/backups/ai-agent/ci-时间-提交号 含密钥和业务数据，仅 root 可读。
 旧版本和备份默认保留，需定期按磁盘空间和保留策略清理。
 首次安装依赖耗时较长；不要在 GitHub 运行中重复点击发布。
+
+## 日常更新
+
+在自己电脑的 PowerShell 进入原项目目录，修改代码后提交并推送：
+
+```powershell
+cd "E:/Users/i/Desktop/项目汇总/ai-agent"
+git status
+git add -A
+git commit -m "说明本次更新"
+git push origin main
+```
+
+推送后在仓库 Actions 页面查看构建和部署结果。构建失败不会执行部署，部署健康检查失败会尝试切回上一个应用版本。
+不需要每次生成 SSH 密钥；长期 CI 密钥保存在 GitHub Secrets，服务器只保留受限公钥。
+服务器环境参数仍在 /opt/ai-agent/.env；修改本地 .env 不会自动上传或改变生产配置。
+原有用户名账号仍可在登录页使用；手机号账号也继续使用原手机号和密码。

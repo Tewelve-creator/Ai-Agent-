@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Button, Form, Input, message } from "antd";
 import { MobileOutlined, LockOutlined } from "@ant-design/icons";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import { loginByPhone } from "../../services/auth";
+import { loginByPhone, loginByPassword } from "../../services/auth";
 import { useAuthStore, isValidAuthToken, setAuthRememberMode } from "../../stores/auth";
 import { useAssistantStore } from "../../stores/assistant";
 import { clearOwnerAuth, setOwnerAuth } from "../../utils/ownerId";
@@ -81,7 +81,9 @@ export default function LoginPage() {
     const phone = (values.phone || "").trim();
     setLoading(true);
     try {
-      const res = await loginByPhone(phone, values.password);
+      const res = /^1[3-9]\d{9}$/.test(phone)
+        ? await loginByPhone(phone, values.password)
+        : await loginByPassword(phone, values.password);
       const finalRole = (res.role || "employee") as RoleCode;
       try {
         useAssistantStore.getState().resetSession();
@@ -91,7 +93,7 @@ export default function LoginPage() {
       setOwnerAuth(res.owner_id, res.ticket, res.expires_at * 1000);
       login({
         phone: res.phone || phone,
-        name: res.name || `用户${phone.slice(-4)}`,
+        name: res.name || phone,
         token: res.token,
         role: finalRole,
         roleLabel: res.role_label,
@@ -109,7 +111,7 @@ export default function LoginPage() {
       message.success("登录成功");
       navigate(target, { replace: true });
     } catch (err: unknown) {
-      message.error(formatAuthError(err, "登录失败，请检查手机号或密码"));
+      message.error(formatAuthError(err, "登录失败，请检查账号或密码"));
     } finally {
       setLoading(false);
     }
@@ -152,17 +154,15 @@ export default function LoginPage() {
               <Form.Item
                 name="phone"
                 rules={[
-                  { required: true, message: "请输入手机号" },
-                  { pattern: /^1[3-9]\d{9}$/, message: "请输入 11 位有效手机号" }
+                  { required: true, message: "请输入手机号或用户名" }
                 ]}
               >
                 <Input
                   className="ao-login-input"
                   prefix={<MobileOutlined className="text-slate-400" />}
-                  placeholder="手机号"
-                  autoComplete="tel"
-                  inputMode="numeric"
-                  maxLength={11}
+                  placeholder="手机号或用户名"
+                  autoComplete="username"
+                  maxLength={64}
                 />
               </Form.Item>
 
