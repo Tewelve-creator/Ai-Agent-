@@ -165,7 +165,7 @@ def _should_echo_code() -> bool:
     return False
 
 
-def _issue_login(phone: str, role: str | None = None) -> LoginData:
+def _issue_login(phone: str, role: str | None = None, name: str | None = None) -> LoginData:
     from app.core.auth import owner_id_for_phone
     from app.core.owner_ticket import issue_owner_ticket
     from app.core.rbac import normalize_role, permissions_for_role, role_label
@@ -193,7 +193,15 @@ def _issue_login(phone: str, role: str | None = None) -> LoginData:
 
     # 小程序展示名：员工→小王专员；产品/销售/项目/部门经理→梁主管
     label = role_label(role_code)
-    if role_code == "employee":
+    custom_name = (name or "").strip()
+    if not custom_name:
+        # 注册时填写的用户名优先作为展示名，其次回退到默认映射
+        from app.services import account_service as _account_service
+
+        custom_name = (_account_service.get_phone_account_name(phone) or "").strip()
+    if custom_name:
+        name = custom_name
+    elif role_code == "employee":
         name = "小王专员"
     elif role_code == "dept_manager" or any(
         key in label for key in ("产品经理", "销售经理", "项目经理", "部门经理")
@@ -329,7 +337,9 @@ def verify_login_code(phone: str, code: str, role: str | None = None) -> LoginDa
     return _issue_login(addr, role=role)
 
 
-def register_phone_with_code(phone: str, code: str, password: str) -> LoginData:
+def register_phone_with_code(
+    phone: str, code: str, password: str, name: str | None = None
+) -> LoginData:
     """手机号验证码注册：先校验真实短信验证码，再建立手机号密码账号并登录。"""
     from app.core.rbac import ROLE_EMPLOYEE
     from app.services import account_service
@@ -337,12 +347,12 @@ def register_phone_with_code(phone: str, code: str, password: str) -> LoginData:
     from app.services import rbac_assignment
 
     addr = consume_login_code(phone, code)
-    account_service.register_phone_account(addr, password, role=ROLE_EMPLOYEE)
+    account_service.register_phone_account(addr, password, role=ROLE_EMPLOYEE, name=name)
     # 注册用户默认「员工」身份并写入角色管理，保证系统设置-角色管理可见
     rbac_assignment.set_assigned_role(
         addr, ROLE_EMPLOYEE, assigned_by="self_register", source="registration"
     )
-    return _issue_login(addr, role=ROLE_EMPLOYEE)
+    return _issue_login(addr, role=ROLE_EMPLOYEE, name=name)
 
 
 def verify_phone_account_login(phone: str, password: str) -> LoginData:

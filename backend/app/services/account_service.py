@@ -260,7 +260,12 @@ def phone_account_exists(phone: str) -> bool:
     return digits in accounts
 
 
-def register_phone_account(phone: str, password: str, role: str = ROLE_EMPLOYEE) -> dict[str, Any]:
+def register_phone_account(
+    phone: str,
+    password: str,
+    role: str = ROLE_EMPLOYEE,
+    name: str | None = None,
+) -> dict[str, Any]:
     """注册手机号账号。角色默认员工，最终角色以 rbac_assignment 分配为准。"""
     digits = _validate_phone(phone)
     pw = _validate_password(password)
@@ -271,7 +276,7 @@ def register_phone_account(phone: str, password: str, role: str = ROLE_EMPLOYEE)
         accounts: dict = data.setdefault(PHONE_ACCOUNTS_KEY, {})
         if digits in accounts:
             raise ValueError("该手机号已注册，请直接登录")
-        accounts[digits] = {
+        record: dict[str, Any] = {
             "phone": digits,
             "owner_id": oid,
             "salt": salt_hex,
@@ -279,9 +284,29 @@ def register_phone_account(phone: str, password: str, role: str = ROLE_EMPLOYEE)
             "role": role,
             "created_at": int(time.time()),
         }
+        display = (name or "").strip()
+        if display:
+            record["name"] = display
+        accounts[digits] = record
         data["updated_at"] = int(time.time())
         _save(data)
-    return {"phone": digits, "owner_id": oid, "role": role}
+    return {"phone": digits, "owner_id": oid, "role": role, "name": (name or "").strip()}
+
+
+def get_phone_account_name(phone: str) -> str | None:
+    """读取手机号注册账号时填写的用户名；未填写返回 None。"""
+    try:
+        digits = _validate_phone(phone)
+    except Exception:
+        return None
+    with _LOCK:
+        data = _load()
+        accounts: dict = data.get(PHONE_ACCOUNTS_KEY) or {}
+        record = accounts.get(digits) or {}
+    if not isinstance(record, dict):
+        return None
+    display = str(record.get("name") or "").strip()
+    return display or None
 
 
 def verify_phone_login(phone: str, password: str) -> dict[str, Any]:

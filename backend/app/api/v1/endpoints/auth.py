@@ -106,6 +106,15 @@ class PhoneCredentialRequest(BaseModel):
 
 class PhoneRegisterRequest(PhoneCredentialRequest):
     code: str = Field(..., min_length=4, max_length=8)
+    name: str = Field(..., min_length=2, max_length=20, description="用户名（注册时填写）")
+
+    @field_validator("name")
+    @classmethod
+    def _name(cls, value: str) -> str:
+        display = (value or "").strip()
+        if not (2 <= len(display) <= 20):
+            raise ValueError("用户名长度须为 2~20 个字符")
+        return display
 
 
 @router.post(
@@ -115,7 +124,7 @@ class PhoneRegisterRequest(PhoneCredentialRequest):
 )
 async def register_phone(body: PhoneRegisterRequest):
     try:
-        data = register_phone_with_code(body.phone, body.code, body.password)
+        data = register_phone_with_code(body.phone, body.code, body.password, body.name)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return ApiResponse(data=data)

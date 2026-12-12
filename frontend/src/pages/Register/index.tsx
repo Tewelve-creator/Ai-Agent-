@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Form, Input, message } from "antd";
-import { MobileOutlined, LockOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
+import {
+  MobileOutlined,
+  LockOutlined,
+  SafetyCertificateOutlined,
+  UserOutlined
+} from "@ant-design/icons";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { registerByPhone, sendLoginCode } from "../../services/auth";
 import { useAuthStore, isValidAuthToken, setAuthRememberMode } from "../../stores/auth";
@@ -10,6 +15,7 @@ import { defaultHomeForRole, type RoleCode } from "../../constants/roles";
 import "./register.css";
 
 type RegisterForm = {
+  username: string;
   phone: string;
   code: string;
   password: string;
@@ -132,9 +138,15 @@ export default function RegisterPage() {
 
   const onFinish = async (values: RegisterForm) => {
     const phone = (values.phone || "").trim();
+    const username = (values.username || "").trim();
     setLoading(true);
     try {
-      const res = await registerByPhone(phone, (values.code || "").trim(), values.password);
+      const res = await registerByPhone(
+        phone,
+        (values.code || "").trim(),
+        values.password,
+        username
+      );
       const finalRole = (res.role || "employee") as RoleCode;
       try {
         useAssistantStore.getState().resetSession();
@@ -144,7 +156,7 @@ export default function RegisterPage() {
       setOwnerAuth(res.owner_id, res.ticket, res.expires_at * 1000);
       login({
         phone: res.phone || phone,
-        name: res.name || `用户${phone.slice(-4)}`,
+        name: res.name || username || `用户${phone.slice(-4)}`,
         token: res.token,
         role: finalRole,
         roleLabel: res.role_label,
@@ -191,8 +203,24 @@ export default function RegisterPage() {
               requiredMark={false}
               autoComplete="on"
               onFinish={onFinish}
-              initialValues={{ phone: "", code: "", password: "", confirm: "" }}
+              initialValues={{ username: "", phone: "", code: "", password: "", confirm: "" }}
             >
+              <Form.Item
+                name="username"
+                rules={[
+                  { required: true, message: "请输入用户名" },
+                  { min: 2, max: 20, message: "用户名长度须为 2~20 个字符" }
+                ]}
+              >
+                <Input
+                  className="ao-login-input"
+                  prefix={<UserOutlined className="text-slate-400" />}
+                  placeholder="用户名"
+                  autoComplete="username"
+                  maxLength={20}
+                />
+              </Form.Item>
+
               <Form.Item
                 name="phone"
                 rules={[
@@ -277,9 +305,6 @@ export default function RegisterPage() {
                 />
               </Form.Item>
 
-              <div className="ao-register-note">
-                验证码将发送到您填写的真实手机号；注册后身份为「员工」，管理员可在系统设置中改派角色
-              </div>
               {tip ? <div className="ao-login-tip">{tip}</div> : null}
 
               <Form.Item className="ao-login-submit-item">

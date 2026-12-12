@@ -82,11 +82,17 @@ export async function registerAccount(username: string, password: string) {
 }
 
 /** 手机号 + 短信验证码注册（真实短信） */
-export async function registerByPhone(phone: string, code: string, password: string) {
+export async function registerByPhone(
+  phone: string,
+  code: string,
+  password: string,
+  name: string
+) {
   const { data } = await api.post<ApiResponse<LoginResult>>("/auth/register-phone", {
     phone,
     code,
-    password
+    password,
+    name
   });
   return data.data;
 }
