@@ -323,6 +323,9 @@ def list_phone_accounts() -> list[dict[str, Any]]:
 # ── 内置演示账号：5 种身份各一个，统一密码 ─────────────────────────
 
 SEED_PASSWORD = "12345678"
+# 演示账号自动注入开关：已关闭，系统仅保留唯一的超级管理员 admin。
+# 如需恢复 5 个手机号演示账号，把下面改为 True。
+SEED_PHONE_ACCOUNTS_ENABLED = False
 PHONE_SEED_USERNAMES: tuple[tuple[str, str], ...] = (
     ("员工", "13800000001"),
     ("部门经理", "13800000002"),
@@ -341,6 +344,8 @@ _SEED_ROLE_BY_LABEL = {
 
 def ensure_phone_seed_users() -> int:
     """幂等注入 5 个演示账号并锁定对应身份；返回本次新建数量。"""
+    if not SEED_PHONE_ACCOUNTS_ENABLED:
+        return 0
     from app.core.config import get_settings
     if get_settings().app_env == "production":
         return 0
