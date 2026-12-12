@@ -47,7 +47,7 @@ export function PageHeader({ title, subtitle, extra, children, className = "" }:
         <Typography.Title level={4} className="!mb-0 !text-[20px] !leading-7 !font-semibold !text-slate-800">
           {title}
         </Typography.Title>
-        {subtitle ? <div className="text-xs text-slate-400 mt-1">{subtitle}</div> : null}
+        {subtitle ? <div className="page-header-subtitle text-xs text-slate-400 mt-1">{subtitle}</div> : null}
         {children}
       </div>
       {extra ? (

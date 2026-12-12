@@ -14,7 +14,7 @@ from app.core.owner_ticket import (
 from app.core.rate_limit import check_rate_limit
 from app.core.rbac import has_permission, normalize_role, role_label
 from app.schemas.common import ApiResponse
-from app.services import rbac_assignment
+from app.services import profile_service, rbac_assignment
 from app.services.aliyun_sms import AliyunSmsError
 from app.services.auth_service import (
     LoginByCodeRequest,
@@ -220,6 +220,40 @@ async def current_session(
             "revoked": False,
         }
     )
+
+
+class ProfileUpdateRequest(BaseModel):
+    display_name: str | None = Field(None, min_length=1, max_length=32)
+    email: str | None = Field(None, max_length=64)
+    contact_phone: str | None = Field(None, max_length=11)
+
+
+@router.get("/profile", summary="当前登录用户的个人资料")
+async def get_my_profile(
+    owner_id: str = Depends(get_owner_id),
+    role: str = Depends(get_demo_role),
+):
+    try:
+        data = profile_service.get_profile(owner_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    data.update(profile_service.role_view(role))
+    return ApiResponse(data=data)
+
+
+@router.put("/profile", summary="更新当前登录用户的个人资料")
+async def update_my_profile(
+    payload: ProfileUpdateRequest,
+    owner_id: str = Depends(get_owner_id),
+    role: str = Depends(get_demo_role),
+):
+    patch = payload.model_dump(exclude_none=True)
+    try:
+        data = profile_service.update_profile(owner_id, patch)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    data.update(profile_service.role_view(role))
+    return ApiResponse(message="个人资料已更新", data=data)
 
 
 @router.get("/roles", summary="角色目录")

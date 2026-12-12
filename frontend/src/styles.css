@@ -407,8 +407,8 @@ a,
   position: relative;
   align-items: center;
   padding: 11px 16px 11px 28px;
-  border-top: 1px solid rgba(255,255,255,.08);
-  background: rgba(3,9,19,.25);
+  border-top: 0;
+  background: #ffffff;
 }
 
 .home-quick-action {
@@ -417,31 +417,31 @@ a,
   gap: 7px;
   height: 30px;
   padding: 0 12px;
-  border: 1px solid rgba(255,255,255,.09);
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
-  color: #aeb9c9;
-  background: rgba(255,255,255,.035);
+  color: #000000;
+  background: #ffffff;
   font-size: 12px;
 }
 
 .home-quick-action:hover {
-  color: white;
-  border-color: rgba(92,222,230,.4);
-  background: rgba(38,184,199,.09);
+  color: #000000;
+  border-color: #cbd5e1;
+  background: #f5f7fa;
 }
 
 .home-agent-pulse {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #9ba8bc;
+  color: #000000;
   font-size: 11px;
 }
 
 .home-agent-pulse strong {
   padding-left: 8px;
-  border-left: 1px solid rgba(255,255,255,.13);
-  color: #72d9df;
+  border-left: 1px solid #e5e7eb;
+  color: #000000;
   font-family: "DIN Alternate", "Arial Narrow", sans-serif;
   font-size: 9px;
   letter-spacing: .12em;
@@ -452,16 +452,16 @@ a,
   height: 26px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid #e5e7eb;
   border-radius: 7px;
-  color: #9ba8bc;
-  background: rgba(255,255,255,.04);
+  color: #000000;
+  background: #ffffff;
 }
 
 .home-pulse-refresh:hover:not(:disabled) {
-  color: white;
-  border-color: rgba(92,222,230,.38);
-  background: rgba(38,184,199,.1);
+  color: #000000;
+  border-color: #cbd5e1;
+  background: #f5f7fa;
 }
 
 .home-agent-pulse-dot {
@@ -4392,4 +4392,53 @@ body.theme-dark .text-slate-700 {
 .page-shell .page-card {
   width: 100%;
   max-width: none;
+}
+
+/* ── 首页顶部横条：纯白背景 + 黑色文字（仅首页 .app-shell-home / .home-topbar 生效，不影响其他页面与卡片） ── */
+.app-shell-home .app-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: none;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.app-shell-home .app-header .app-icon-button,
+.app-shell-home .app-header .app-header-action,
+.app-shell-home .app-header .app-user-chip,
+.app-shell-home .app-header .app-user-chip span,
+.app-shell-home .app-header .app-icon-button .anticon,
+.app-shell-home .app-header .app-header-action .anticon,
+.app-shell-home .app-header .app-user-chip .anticon {
+  color: #000000 !important;
+}
+.app-shell-home .app-header .app-service-status.ant-tag,
+.app-shell-home .app-header .app-service-status.ant-tag .anticon {
+  color: #000000 !important;
+}
+.app-shell-home .app-header .app-global-search.ant-input-affix-wrapper {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+}
+.app-shell-home .app-header .app-global-search .ant-input,
+.app-shell-home .app-header .app-global-search .ant-input-prefix .anticon {
+  color: #000000 !important;
+}
+.app-shell-home .app-header .app-global-search .ant-input::placeholder {
+  color: #6b7280 !important;
+}
+.home-topbar.page-header {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+  box-shadow: none !important;
+}
+.home-topbar .ant-typography,
+.home-topbar .page-header-subtitle,
+.home-topbar .ant-btn:not(:disabled):not(.ant-btn-primary),
+.home-topbar .ant-btn:not(:disabled):not(.ant-btn-primary) .anticon,
+.home-topbar .ant-input,
+.home-topbar .ant-input-prefix .anticon {
+  color: #000000 !important;
+}
+.home-topbar .ant-input::placeholder {
+  color: #6b7280 !important;
 }

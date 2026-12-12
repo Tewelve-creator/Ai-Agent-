@@ -199,6 +199,40 @@ def get_role_for_owner_id(owner_id: str) -> str | None:
     return None
 
 
+def find_account_for_owner_id(owner_id: str) -> dict[str, Any] | None:
+    """按 owner_id 反查账号记录（不含密码盐与哈希）。
+
+    返回 {"kind": "username"|"phone", "username"/"phone": ..., "role": ...}；
+    未命中返回 None（如演示账号、临时票据用户）。
+    """
+    oid = (owner_id or "").strip()
+    if not oid:
+        return None
+    with _LOCK:
+        data = _load()
+        accounts: dict = data.get("accounts") or {}
+        phone_accounts: dict = data.get(PHONE_ACCOUNTS_KEY) or {}
+    for name, record in accounts.items():
+        if isinstance(record, dict) and str(record.get("owner_id") or "") == oid:
+            return {
+                "kind": "username",
+                "username": str(name),
+                "phone": "",
+                "role": str(record.get("role") or ROLE_ADMIN),
+                "created_at": record.get("created_at"),
+            }
+    for phone, record in phone_accounts.items():
+        if isinstance(record, dict) and str(record.get("owner_id") or "") == oid:
+            return {
+                "kind": "phone",
+                "username": "",
+                "phone": str(phone),
+                "role": str(record.get("role") or ROLE_EMPLOYEE),
+                "created_at": record.get("created_at"),
+            }
+    return None
+
+
 # ── 手机号 + 密码账号（注册页 / 登录页使用）────────────────────────
 
 

@@ -292,6 +292,7 @@ export default function HomePage() {
   return (
     <PageShell>
       <PageHeader
+        className="home-topbar"
         title="智能办公工作台"
         subtitle={`${user?.name ? `${user.name}，` : ""}从邮件与待办入手，让智能处理与协同结果落到日常工作`}
         extra={

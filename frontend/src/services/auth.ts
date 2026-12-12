@@ -125,6 +125,37 @@ export async function assignUserRole(phone: string, role: string | null) {
   return data.data;
 }
 
+/** 当前登录用户资料（GET/PUT /api/v1/auth/profile） */
+export type MyProfile = {
+  owner_id: string;
+  kind: "username" | "phone" | "guest" | string;
+  username: string;
+  account_phone: string;
+  display_name: string;
+  email: string;
+  contact_phone: string;
+  role?: string;
+  role_label?: string;
+  updated_at?: number | null;
+  editable_fields: string[];
+};
+
+export type MyProfilePatch = {
+  display_name?: string;
+  email?: string;
+  contact_phone?: string;
+};
+
+export async function fetchMyProfile() {
+  const { data } = await api.get<ApiResponse<MyProfile>>("/auth/profile");
+  return data.data;
+}
+
+export async function updateMyProfile(patch: MyProfilePatch) {
+  const { data } = await api.put<ApiResponse<MyProfile>>("/auth/profile", patch);
+  return data.data;
+}
+
 export type AuthSessionInfo = {
   role: string;
   role_label: string;

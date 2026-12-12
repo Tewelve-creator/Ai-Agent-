@@ -27,6 +27,8 @@ type AuthState = {
     roleLabel?: string;
     permissions?: string[];
   }) => void;
+  /** 编辑个人资料后同步展示字段，避免刷新页面才更新 */
+  updateUser: (patch: Partial<Pick<AuthUser, "name" | "phone" | "email">>) => void;
   /** 职位变更时立即收回本地权限，避免仍按旧角色进管理页 */
   stripPrivileges: (roleLabel?: string) => void;
   logout: () => void;
@@ -133,6 +135,11 @@ export const useAuthStore = create<AuthState>()(
             permissions: permissions || []
           }
         });
+      },
+      updateUser: (patch) => {
+        const cur = get().user;
+        if (!cur) return;
+        set({ user: { ...cur, ...patch } });
       },
       logout: () => {
         if (typeof window !== "undefined") {

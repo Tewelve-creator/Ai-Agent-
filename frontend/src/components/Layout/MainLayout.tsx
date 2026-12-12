@@ -280,7 +280,7 @@ export default function MainLayout() {
   );
 
   return (
-    <Layout className="app-shell h-screen max-h-screen overflow-hidden">
+    <Layout className={`app-shell h-screen max-h-screen overflow-hidden ${location.pathname === "/home" ? "app-shell-home" : ""}`.trim()}>
       <Sider
         collapsible
         collapsed={siderCollapsed}
