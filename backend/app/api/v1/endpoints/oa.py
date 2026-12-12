@@ -10,8 +10,19 @@ from app.schemas.common import ApiResponse, TaskResult
 from app.schemas.oa import OAAction, OAAiSuggestRequest, OAFlowCreate, OAFlowOut, OAListData
 from app.services.oa_service import OAService
 from app.services.policy_kb import search_policies
+from app.services.realtime_hub import hub
 
 router = APIRouter()
+
+
+async def _broadcast_oa_changed(action: str, flow_id: int | None = None) -> None:
+    """审批单集合发生变化 → 广播给在线连接，前端据此静默刷新列表，无需手动刷新页面。"""
+    try:
+        await hub.publish_all(
+            {"type": "oa_flows_changed", "data": {"action": action, "flow_id": flow_id}}
+        )
+    except Exception:  # 实时通道异常不影响接口返回
+        pass
 
 
 @router.get("", response_model=ApiResponse[OAListData], summary="审批列表")
@@ -75,6 +86,7 @@ async def create_flow(
     role: str = Depends(get_demo_role),
 ):
     data = await OAService(db, owner_id, role=role).create_flow(payload)
+    await _broadcast_oa_changed("created", getattr(data, "id", None))
     return ApiResponse(message="created", data=data)
 
 
@@ -92,6 +104,7 @@ async def act_flow(
     )
     if not data:
         raise HTTPException(status_code=404, detail="流程不存在")
+    await _broadcast_oa_changed(payload.action or "action", getattr(data, "id", flow_id))
     return ApiResponse(message="ok", data=data)
 
 
@@ -108,6 +121,7 @@ async def delete_flow(
     )
     if not ok:
         raise HTTPException(status_code=404, detail="流程不存在")
+    await _broadcast_oa_changed("deleted", flow_id)
     return ApiResponse(message="deleted", data={"id": flow_id})
 
 

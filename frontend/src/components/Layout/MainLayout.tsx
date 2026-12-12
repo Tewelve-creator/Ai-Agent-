@@ -56,7 +56,9 @@ import { useAuthStore } from "../../stores/auth";
 import { useLayoutStore } from "../../stores/layout";
 import {
   startNotificationPolling,
+  startRealtimeNotifications,
   stopNotificationPolling,
+  stopRealtimeNotifications,
   useNotificationStore,
   type AppNotification
 } from "../../stores/notifications";
@@ -212,6 +214,16 @@ export default function MainLayout() {
     }
     stopNotificationPolling();
     return undefined;
+  }, [user?.phone]);
+
+  // 实时通知通道：WebSocket 常连，审批事件由服务端主动推送（轮询作为兜底）
+  useEffect(() => {
+    if (!user?.phone) {
+      stopRealtimeNotifications();
+      return undefined;
+    }
+    void startRealtimeNotifications();
+    return () => stopRealtimeNotifications();
   }, [user?.phone]);
 
   const handleLogout = () => {

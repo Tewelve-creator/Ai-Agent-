@@ -1,4 +1,4 @@
-"""站内通知服务：审批事件服务端落库，按 owner/角色分发，前端轮询准实时。"""
+"""站内通知服务：审批事件服务端落库，按 owner/角色分发并实时推送到 WebSocket。"""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from app.core.rbac import (
     normalize_role,
 )
 from app.models.notification import AppNotification
+from app.services.realtime_hub import hub
 
 # 审批节点 → 接收角色
 _NODE_ROLE = {
@@ -31,6 +32,23 @@ def role_for_node(node: str) -> str | None:
     return _NODE_ROLE.get(node)
 
 
+def to_client_payload(row: AppNotification) -> dict:
+    """通知的下发结构：HTTP 列表与 WebSocket 推送共用，保证前端字段一致。"""
+    created = row.created_at
+    return {
+        "id": f"srv-{row.id}",
+        "title": row.title,
+        "desc": row.body,
+        "body": row.body,
+        "kind": row.kind,
+        "link": row.link,
+        "flow_id": row.flow_id,
+        "read": bool(row.read),
+        "time": created.strftime("%H:%M") if created else "",
+        "created_at": created.isoformat() if created else None,
+    }
+
+
 async def emit(
     db: AsyncSession,
     *,
@@ -42,7 +60,10 @@ async def emit(
     recipient_role: str = "*",
     flow_id: int | None = None,
 ) -> AppNotification:
-    """产生一条通知（调用方负责在合适时机 commit，或传 autocommit）。"""
+    """产生一条通知：落库后立即按 owner/角色推送到在线连接（实时）。
+
+    通知本身独立落库，与审批主流程事务解耦；推送失败不影响主流程。
+    """
     row = AppNotification(
         recipient_owner_id=(recipient_owner_id or "").strip(),
         recipient_role=(recipient_role or "*").strip() or "*",
@@ -55,6 +76,19 @@ async def emit(
     )
     db.add(row)
     await db.flush()
+    await db.refresh(row)  # 取回 created_at（server_default）
+    payload = to_client_payload(row)
+    target_owner = (recipient_owner_id or "").strip()
+    target_role = (recipient_role or "*").strip() or "*"
+    await db.commit()
+    try:
+        await hub.publish_notification(
+            {"type": "notification", "data": payload},
+            owner_id=target_owner,
+            role=target_role,
+        )
+    except Exception:  # 实时通道异常不得影响业务
+        pass
     return row
 
 

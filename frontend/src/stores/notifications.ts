@@ -5,6 +5,7 @@ import {
   markAllNotificationsRead,
   markNotificationRead
 } from "../services/notifications";
+import { startRealtime, stopRealtime, subscribeRealtime } from "../services/realtime";
 
 export type AppNotification = {
   id: string;
@@ -176,4 +177,33 @@ export function stopNotificationPolling() {
     window.clearInterval(pollingTimer);
     pollingTimer = null;
   }
+}
+
+let realtimeStarted = false;
+let realtimeUnsubscribe: (() => void) | null = null;
+
+/**
+ * 启动实时通知通道（WebSocket）：审批产生/流转时服务端主动推送，
+ * 收到事件即静默对齐服务端通知列表，无需轮询、无需刷新页面。重复调用安全。
+ */
+export async function startRealtimeNotifications(): Promise<void> {
+  if (realtimeStarted) return;
+  realtimeStarted = true;
+  realtimeUnsubscribe = subscribeRealtime((event) => {
+    if (event.type === "notification" || event.type === "oa_flows_changed") {
+      void useNotificationStore.getState().syncFromServer();
+    }
+  });
+  await startRealtime();
+}
+
+/** 停止实时通道（退出登录 / 布局卸载时调用）。 */
+export function stopRealtimeNotifications(): void {
+  if (!realtimeStarted) return;
+  realtimeStarted = false;
+  if (realtimeUnsubscribe) {
+    realtimeUnsubscribe();
+    realtimeUnsubscribe = null;
+  }
+  stopRealtime();
 }

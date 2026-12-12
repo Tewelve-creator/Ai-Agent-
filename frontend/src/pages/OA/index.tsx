@@ -27,6 +27,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import { actOAFlow, createOAFlow, deleteOAFlow, fetchOADetail, fetchOAFlows, suggestOAApproval } from "../../services/oa";
+import { subscribeRealtime } from "../../services/realtime";
 import type { FlowScope, OAFlow } from "../../types/oa";
 import { useAuthStore } from "../../stores/auth";
 import { useNotificationStore } from "../../stores/notifications";
@@ -245,6 +246,25 @@ export default function OAPage() {
       setSelectedId(items[0].id);
     }
   }, [items, selectedId]);
+
+  useEffect(() => {
+    // 实时：审批产生/流转、审批单变更 → 静默刷新列表与详情，无需手动刷新页面
+    return subscribeRealtime((event) => {
+      if (event.type === "oa_flows_changed") {
+        void queryClient.invalidateQueries({ queryKey: ["oa"] });
+        if (selectedId) {
+          void queryClient.invalidateQueries({ queryKey: ["oa-detail", accountEmail, selectedId] });
+        }
+        return;
+      }
+      if (event.type === "notification" && event.data?.kind === "oa") {
+        void queryClient.invalidateQueries({ queryKey: ["oa"] });
+        if (selectedId) {
+          void queryClient.invalidateQueries({ queryKey: ["oa-detail", accountEmail, selectedId] });
+        }
+      }
+    });
+  }, [queryClient, accountEmail, selectedId]);
 
   useEffect(() => {
     setAiSuggest(null);

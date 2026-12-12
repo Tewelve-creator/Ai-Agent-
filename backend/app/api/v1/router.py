@@ -21,6 +21,7 @@ from app.api.v1.endpoints import (
     org,
     ppt,
     rag,
+    realtime,
     settings as settings_ep,
     task_dispatch,
     tasks,
@@ -42,6 +43,7 @@ api_router.include_router(email.router, prefix="/email", tags=["Email Agent"])
 api_router.include_router(calendar.router, prefix="/calendar", tags=["Calendar"])
 api_router.include_router(oa.router, prefix="/oa", tags=["OA"])
 api_router.include_router(notifications.router, prefix="/notifications", tags=["Notifications"])
+api_router.include_router(realtime.router, prefix="/realtime", tags=["Realtime"])
 api_router.include_router(rag.router, prefix="/rag", tags=["RAG"])
 api_router.include_router(browser.router, prefix="/browser", tags=["Browser Agent"])
 api_router.include_router(workflow.router, prefix="/workflow", tags=["Workflow"])

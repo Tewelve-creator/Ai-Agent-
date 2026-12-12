@@ -1,4 +1,4 @@
-"""站内通知 API：服务端审批事件驱动，前端轮询准实时。"""
+"""站内通知 API：服务端审批事件驱动，WebSocket 实时推送 + HTTP 兜底拉取。"""
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,18 +12,8 @@ router = APIRouter()
 
 
 def _serialize(row):
-    return {
-        "id": f"srv-{row.id}",
-        "title": row.title,
-        "desc": row.body,
-        "body": row.body,
-        "kind": row.kind,
-        "link": row.link,
-        "flow_id": row.flow_id,
-        "read": bool(row.read),
-        "time": row.created_at.strftime("%H:%M") if row.created_at else "",
-        "created_at": row.created_at.isoformat() if row.created_at else None,
-    }
+    """与 WebSocket 推送共用同一结构，避免前端两套字段。"""
+    return notification_service.to_client_payload(row)
 
 
 @router.get("", response_model=ApiResponse[dict], summary="我的通知列表")
